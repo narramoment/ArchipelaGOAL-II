@@ -6,7 +6,7 @@
 ;; dgos: LBBUSH
 
 (declare-type city-race-ring-info structure)
-(define-extern *ap-orbsearch-orbs-given* (array int))
+(define-extern *ap-orbsearch-orbs-given* (array int32))
 (define-extern ap-synthetic-orbs-checked! (function int int int int int))
 
 ;; DECOMP BEGINS

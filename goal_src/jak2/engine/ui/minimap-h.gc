@@ -189,7 +189,7 @@
    (fade              float           :overlay-at (-> offset data 3))
    (engine            engine-minimap)
    (engine-key        uint32)
-   (trail             minimap-trail   6 :inline)
+   (trail             minimap-trail   16 :inline)
    (race-tex          texture)
    (race-scale        float)
    (race-level        level)

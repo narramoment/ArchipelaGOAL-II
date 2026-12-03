@@ -836,14 +836,14 @@
 (let ((gp-0 *minimap*))
   ;; og:preserve-this minimap engine connections raised for pc port
   (set! (-> gp-0 engine) (new 'global 'engine-minimap '*minimap* (#if PC_PORT 256 64) connection-minimap))
-  (countdown (v1-7 6)
+  (countdown (v1-7 16)
     (set! (-> gp-0 trail v1-7 used-by) #f)
     )
   )
 
 (defmethod debug-draw ((this minimap))
   (when *trail-graph*
-    (dotimes (s5-0 6)
+    (dotimes (s5-0 16)
       (let ((s4-0 (-> this trail s5-0)))
         (when (and (-> s4-0 used-by)
                    (>= (-> s4-0 node-count) 0)
@@ -904,7 +904,7 @@
               ((zero? v1-2)
                (let ((v1-5 -1))
                  (let ((a0-5 0))
-                   (countdown (a1-1 6)
+                   (countdown (a1-1 16)
                      (let* ((a2-3 (-> this trail a1-1))
                             (a3-0 (-> a2-3 used-by))
                             )
@@ -972,7 +972,7 @@
                  )
                )
               ((or (= v1-2 3) (= v1-2 2))
-               (countdown (v1-33 6)
+               (countdown (v1-33 16)
                  (let ((s4-1 (-> this trail v1-33)))
                    (when (and (= (-> s4-1 search-id) (-> s5-0 search-id)) (-> s4-1 used-by))
                      (set! (-> s4-1 node-count)
@@ -1004,7 +1004,7 @@
 (defmethod get-trail-for-connection ((this minimap) (arg0 connection-minimap) (arg1 symbol))
   "Get a trail for connection. If arg1 is set, allow allocating a new one."
   (local-vars (gp-0 minimap-trail))
-  (countdown (v1-0 6)
+  (countdown (v1-0 16)
     (let ((a3-3 (-> this trail v1-0)))
       (when (= (-> a3-3 used-by) arg0)
         (set! gp-0 a3-3)
@@ -1013,7 +1013,7 @@
       )
     )
   (when arg1
-    (dotimes (v1-4 6)
+    (dotimes (v1-4 16)
       (let ((a3-7 (-> this trail v1-4)))
         (when (not (-> a3-7 used-by))
           (set! (-> a3-7 used-by) arg0)
@@ -1034,7 +1034,7 @@
 ;; WARN: Function (method 13 minimap) has a return type of none, but the expression builder found a return statement.
 (defmethod free-trail-by-connection ((this minimap) (arg0 connection-minimap))
   "Free the trail associated with this connection."
-  (countdown (v1-0 6)
+  (countdown (v1-0 16)
     (let ((a2-3 (-> this trail v1-0)))
       (when (= (-> a2-3 used-by) arg0)
         (set! (-> a2-3 used-by) #f)

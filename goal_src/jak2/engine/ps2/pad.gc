@@ -627,16 +627,16 @@ The cpad-set-buzz! function can be used for vibration.
              (set! (-> pad leftx) (the-as uint 255))
              (set! (-> pad rightx) (the-as uint 255))
              )
+           (when *ap-reverse-controls*
+             (set! (-> pad leftx) (the-as uint (- 255 (the-as int (-> pad leftx)))))
+             (set! (-> pad lefty) (the-as uint (- 255 (the-as int (-> pad lefty)))))
+             )
            (set! (-> pad stick0-speed) 1.0)
            (cond
              ((= (shr (-> pad status) 4) 7)
               (let ((f30-0 (* 0.0078125 (the float (+ (-> pad leftx) -128))))
                     (f28-0 (* 0.0078125 (the float (- 127 (the-as int (-> pad lefty))))))
                     )
-                (when *ap-reverse-controls*
-                  (set! f30-0 (- f30-0))
-                  (set! f28-0 (- f28-0))
-                  )
                 (set! (-> pad stick0-dir) (atan (- f30-0) f28-0))
                 (set! (-> pad stick0-speed) (fmin 1.0 (sqrtf (+ (* f30-0 f30-0) (* f28-0 f28-0)))))
                 )

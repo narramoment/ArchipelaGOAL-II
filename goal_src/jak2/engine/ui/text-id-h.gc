@@ -874,6 +874,7 @@
   (seal-piece-2-acquired #x2115)
   (seal-piece-3-acquired #x2116)
   (rift-rider-acquired #x2117)
+  (daxter-acquired #x211a)
 
   (progress-go-home #x2118)
   
@@ -909,6 +910,7 @@
   (progress-ks-source-gun-upgrade-speed #x2147)
   (progress-ks-source-gun-upgrade-ammo #x2148)
   (progress-ks-source-gun-upgrade-damage #x2149)
+  (progress-ks-source-daxter #x214a)
 
   (progress-menu-archipelagoal-ii #x2150)
   (progress-menu-item-tracker #x2151)
@@ -962,6 +964,7 @@
 
   (progress-menu-orbsanity #x2189)
   (progress-menu-medals #x2190)
+  (progress-menu-daxter #x219a)
 
   (gungame-prompt-purple #x2191)
   (gungame-prompt-blue #x2192)

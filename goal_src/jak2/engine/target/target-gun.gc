@@ -1114,7 +1114,8 @@
                  (and (logtest? (the-as game-feature (ash 1 (+ s5-0 5)))
                                 (logand (-> arg0 game features) (-> *setting-control* user-current features))
                                 )
-                      (or (not (focus-test? arg0 pilot)) (and (nonzero? (-> arg0 pilot)) (-> arg0 pilot gun?)))
+                      (or (not (focus-test? arg0 pilot)) (and (nonzero? (-> arg0 pilot)) (-> arg0 pilot gun?))
+                        (logtest? (-> arg0 game features) (game-feature sidekick)))
                       (begin
                         (set! (-> arg0 gun using-gun-type) (the-as pickup-type s5-0))
                         (and s5-0
@@ -2541,6 +2542,12 @@
   )
 
 (defbehavior target-gun-check target ()
+  (when (and (using-gun? self)
+             (-> self gun active?)
+             (focus-test? self pilot)
+             (not (logtest? (-> self game features) (game-feature sidekick))))
+    (target-gun-end-mode #t)
+    )
   (when (using-gun? self)
     (let ((gp-0 (-> self gun)))
       (cond

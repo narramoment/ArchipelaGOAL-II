@@ -136,7 +136,8 @@
    (oracle-cost-level3       uint32)
    (minigame-medal-checks?   symbol)
    (orbs                     uint8)
-   (orbsanity?               symbol))
+   (orbsanity?               symbol)
+   (daxter-rando             symbol))
   (:methods
    (new (symbol type) _type_)
    (reset (_type_) none)
@@ -250,6 +251,7 @@
   (set! (-> obj completion-value) 65)
   (set! (-> obj orbs) 1)
   (set! (-> obj orbsanity?) #f)
+  (set! (-> obj daxter-rando) #f)
   (none))
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;; other

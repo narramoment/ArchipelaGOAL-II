@@ -497,6 +497,7 @@ This gives us more freedom to write code how we want.
 (defmacro archipelagoal-ii-seed-options ()
   '(progress-new-generic-link-to-scrolling-page (text-id progress-menu-seed-options)
     (archipelagoal-ii-oracle-options)
+    (archipelagoal-ii-daxter-option)
     (archipelagoal-ii-orbsanity-option)
     (archipelagoal-ii-medals-option)
     (archipelagoal-ii-trap-duration)
@@ -641,6 +642,12 @@ This gives us more freedom to write code how we want.
 (defmacro archipelagoal-ii-item-tracker ()
   ;; <ap:note> re-ordered based on how they're gained in the vanilla game :)
   `(progress-new-generic-link-to-scrolling-page (text-id progress-menu-item-tracker)
+     (new 'static 'menu-generic-boolean-option
+      :name (text-id progress-ks-source-daxter)
+      :truthy-text (text-id progress-unlocked)
+      :falsey-text (text-id progress-locked)
+      :get-value-fn (lambda () (logtest? (-> *game-info* features) (game-feature sidekick)))
+      :should-disable? (lambda () #t))
      (new 'static 'menu-generic-boolean-option
       :name (text-id progress-ks-source-dark-jak)
       :truthy-text (text-id progress-unlocked)
@@ -927,6 +934,14 @@ This gives us more freedom to write code how we want.
       (set! (-> *ap-settings* trap-duration) val)
       (ap-settings-update)
       (ap-settings-save))))
+
+(defmacro archipelagoal-ii-daxter-option ()
+  '(new 'static 'menu-generic-boolean-option
+    :name (text-id progress-menu-daxter)
+    :truthy-text (text-id progress-on)
+    :falsey-text (text-id progress-off)
+    :get-value-fn (lambda () (if (= (-> *ap-settings* daxter-rando) 0) #f (-> *ap-settings* daxter-rando))) ;; <ap:note> if it's 0 (which it is by default), make it display as off. otherwise, pull from ap-settings
+    :should-disable? (lambda () #t)))
 
 (defmacro archipelagoal-ii-orbsanity-option ()
   '(new 'static 'menu-generic-boolean-option

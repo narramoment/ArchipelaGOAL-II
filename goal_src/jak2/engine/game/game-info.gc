@@ -359,12 +359,12 @@
      (reset! (-> *display* total-game-clock))
      (if (!= (-> *ap-info-jak2* connection-status) (ap-connection-status default))
       (begin
-        (set! (-> this features) (logior (game-feature sidekick) (-> this features)))
+        (set! (-> this features) (logior (game-feature carry) (-> this features))) ;;<ap:note> leave it as carry for now, as anything else would fail to compile.
         (set! (-> this secrets) (logior (game-secrets) (-> this secrets)))
         (set! (-> this purchase-secrets) (logior (game-secrets) (-> this secrets)))
         )
       (begin
-        (set! (-> this features) (game-feature sidekick))
+        (set! (-> this features) (game-feature carry)) ;;<ap:note> leave it as carry for now, as anything else would fail to compile.
         (set! (-> this secrets) (game-secrets))
         (set! (-> this purchase-secrets) (game-secrets))
         )

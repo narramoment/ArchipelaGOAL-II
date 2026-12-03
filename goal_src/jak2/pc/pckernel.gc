@@ -974,6 +974,7 @@
     (format file "  (completion-mission-count ~D)~%" (-> obj completion-mission-count))
     (format file "  (orbs ~D)~%" (-> obj orbs))
     (format file "  (orbsanity? ~D)~%" (-> obj orbsanity?))
+    (format file "  (daxter-rando ~D)~%" (-> obj daxter-rando))
       ;; slot info entry contents
     ;;  (format file "  (slot-info-~D-name ~A)~%" i (the-as string (-> obj slot-info i name)))
     ;;  (format file "  (slot-info-~D-seed ~A)~%" i (the-as string (-> obj slot-info i seed))))

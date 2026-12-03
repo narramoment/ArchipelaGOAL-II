@@ -5335,7 +5335,7 @@
             :open? (lambda ((arg0 game-task-node-info)) 
               (and (ap-route-slums-to-port?)
                    (ap-route-port-to-market?)
-                   (logtest? (-> *game-info* features) (game-feature gun))
+                   (logtesta? (-> *game-info* features) (game-feature gun sidekick))
                    )
               )
             :on-close #f
@@ -6257,7 +6257,7 @@
             :borrow '((hideout 0 ltrnysam special))
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
-              (logtesta? (-> *game-info* features) (game-feature gun pass-red)))
+              (logtesta? (-> *game-info* features) (game-feature gun pass-red sidekick)))
             :on-close #f
             :description (text-id progress-missions-talk-to-torn)
             )
@@ -6722,7 +6722,7 @@
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
               (and (ap-route-slums-to-market?)
-                   (logtesta? (-> *game-info* features) (game-feature lens gear shard))
+                   (logtesta? (-> *game-info* features) (game-feature lens gear shard sidekick))
                    )
               )
             :on-close #f
@@ -7348,7 +7348,8 @@
             :borrow '((garage 0 lsamergd #f))
             ;; <ap:preserve-this> added open hook to check for archipelago items, remove on-close hook.
             :open? (lambda ((arg0 game-task-node-info)) 
-              (ap-route-slums-to-stadium?))
+              (and (ap-route-slums-to-stadium?)
+                   (logtest? (-> *game-info* features) (game-feature sidekick))))
             ;; :on-close '(task-close! "stadium-race-class3-select-bush")
             :description (text-id progress-missions-talk-to-keira)
             )
@@ -8386,7 +8387,7 @@
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
               (and (ap-route-slums-to-market?)
-                   (logtesta? (-> *game-info* features) (game-feature gun pass-yellow))
+                   (logtesta? (-> *game-info* features) (game-feature gun pass-yellow sidekick))
                    )
               )
             :on-close #f
@@ -8626,7 +8627,7 @@
             :name "palace-sneak-in-introduction"
             :when-open #f
             ;; <ap:preserve-this> removed auto-close flag.
-            :flags (game-task-node-flag save-on-life abs-task-mask intro-wait city-wait task-manager exclusive)
+            :flags (game-task-node-flag save-on-life abs-task-mask intro-wait city-wait task-manager)
             :parent-node (new 'static 'array game-task-node 4
               (game-task-node stadium-race-class1-resolution)
               (game-task-node none)
@@ -8983,7 +8984,8 @@
             :borrow '()
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
-              (ap-route-slums-to-port?))
+              (and (ap-route-slums-to-port?)
+                   (logtest? (-> *game-info* features) (game-feature sidekick)))) 
             :on-close #f
             :description (text-id burningbush-incoming-call) ;; <ap:preserve-this> added for burning bushes
             )
@@ -10973,7 +10975,7 @@
             :borrow '()
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
-              (logtesta? (-> *game-info* features) (game-feature pass-red pass-yellow)))
+              (logtesta? (-> *game-info* features) (game-feature pass-red pass-yellow sidekick)))
             :on-close #f
             )
           (new 'static 'game-task-node-info
@@ -12343,7 +12345,8 @@
             :borrow '()
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
-              (ap-route-slums-to-stadium?))
+              (and (ap-route-slums-to-stadium?)
+                   (logtest? (-> *game-info* features) (game-feature sidekick))))
             :on-close #f #|'(begin
                (when (task-closed? "stadium-board1-resolution")
                  (task-open! "stadium-burning-bush-race-board-introduction")

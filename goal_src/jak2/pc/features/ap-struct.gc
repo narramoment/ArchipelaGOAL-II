@@ -255,7 +255,7 @@
     (('board)
       (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-board))))
         (eval-add dummy-node)
-         (script-eval '(talker-spawn "board001")) ;; jetboard
+        (script-eval '(talker-spawn "board001")) ;; jetboard
       ))
     (('darkjak)
       (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak))))
@@ -386,6 +386,11 @@
         (eval-add dummy-node)
         (script-eval '(talker-spawn "car001")) ;; rift rider
         ))
+    (('sidekick)
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-sidekick))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "dax001")) ;; daxter
+      ))
     (('dark-eco-pill)
       (sound-play "pill-pickup") ;; dark eco pill filler item
       (send-event *target* 'get-pickup (pickup-type eco-pill-dark) 5.0)
@@ -912,6 +917,7 @@
   (set! (-> *ap-settings* minigame-medal-checks?) (if (nonzero? (-> options minigame-medal-checks)) #t #f))
   (set! (-> *ap-settings* orbs) (-> options orbs))
   (set! (-> *ap-settings* orbsanity?) (if (nonzero? (-> options orbsanity)) #t #f))
+  (set! (-> *ap-settings* daxter-rando) (if (nonzero? (-> options daxter-rando)) #t #f))
   (when (nonzero? (-> options randomize-oracle-cost))
     (set! (-> *ap-settings* oracle-cost-level0) (-> options oracle-cost-level0))
     (set! (-> *ap-settings* oracle-cost-level1) (-> options oracle-cost-level1))

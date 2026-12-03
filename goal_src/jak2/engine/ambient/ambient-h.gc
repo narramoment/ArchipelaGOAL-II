@@ -3780,5 +3780,15 @@
       :neg #x1
       :on-close #f  
     )
+    (new 'static 'talker-speech-class
+      :name "dax001"
+      :channel (gui-channel alert)
+      :speech #x1e7
+      :text-message (text-id daxter-acquired)
+      :text-duration #x5dc
+      :delay (seconds 0)
+      :neg #x1
+      :on-close #f
+    )
   )
 )

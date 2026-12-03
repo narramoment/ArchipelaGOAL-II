@@ -8627,7 +8627,7 @@
             :name "palace-sneak-in-introduction"
             :when-open #f
             ;; <ap:preserve-this> removed auto-close flag.
-            :flags (game-task-node-flag save-on-life abs-task-mask intro-wait city-wait task-manager exclusive)
+            :flags (game-task-node-flag save-on-life abs-task-mask intro-wait city-wait task-manager)
             :parent-node (new 'static 'array game-task-node 4
               (game-task-node stadium-race-class1-resolution)
               (game-task-node none)

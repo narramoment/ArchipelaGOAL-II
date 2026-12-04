@@ -7,6 +7,17 @@
 
 ;; DECOMP BEGINS
 
+(defun lookup-text-credits-helper ((arg0 level) (s5-0 int))
+  (case s5-0
+    ((#xf01 #xf02 #xf03)
+      (lookup-text! *common-text* (the-as text-id s5-0) #f)
+      )
+    (else
+      (lookup-text arg0 (the-as text-id s5-0) #t)
+      )
+    )
+  )
+
 (defun draw-end-credits ((arg0 level) (arg1 float))
   (let ((f30-0 (- 416.0 arg1))
         (s5-0 3839)
@@ -23,10 +34,10 @@
     (while (or s3-0 (and (< f30-0 (- f28-0)) (< (the-as uint s5-0) (the-as uint 4272))))
       (+! f30-0 f28-0)
       (+! s5-0 1)
-      (let ((a0-6 (lookup-text arg0 (the-as text-id s5-0) #t)))
+      (let ((a0-6 (lookup-text-credits-helper arg0 s5-0)))
         (while (and a0-6 (zero? (-> a0-6 data 0)) (< (the-as uint s5-0) (the-as uint 4272)))
           (+! s5-0 1)
-          (set! a0-6 (lookup-text arg0 (the-as text-id s5-0) #t))
+          (set! a0-6 (lookup-text-credits-helper arg0 s5-0))
           )
         (set! f28-0 (if a0-6
                         (+ 5.0 (print-game-text a0-6 s4-0 #t 35 (bucket-id progress)))
@@ -46,10 +57,10 @@
       (else
         (set! (-> s4-0 origin y) f30-0)
         (while (< (-> s4-0 origin y) 416.0)
-          (let ((a0-15 (lookup-text arg0 (the-as text-id s5-0) #t)))
+          (let ((a0-15 (lookup-text-credits-helper arg0 s5-0)))
             (while (and a0-15 (zero? (-> a0-15 data 0)) (< (the-as uint s5-0) (the-as uint 4272)))
               (+! s5-0 1)
-              (set! a0-15 (lookup-text arg0 (the-as text-id s5-0) #t))
+              (set! a0-15 (lookup-text-credits-helper arg0 s5-0))
               )
             (let ((f0-10 (if a0-15
                              (+ 5.0 (print-game-text a0-15 s4-0 #f 35 (bucket-id progress)))

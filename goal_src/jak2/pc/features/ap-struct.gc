@@ -430,6 +430,9 @@
 
 (defun ap-item-checked? ((item symbol))
   (case item ;; sorted by chronological progression
+    (('sidekick) ;; daxter
+      (task-node-closed? (game-task-node fortress-escape-start))
+      ) 
     (('darkjak) ;; dark jak
       (task-node-closed? (game-task-node city-help-kid-resolution))
       )
@@ -536,7 +539,7 @@
 
 ;; <ap:preserve-this> list of all items tracked for individual AP check purposes, in the same
 ;; order as ap-item-checked?'s case branches.
-(define *ap-tracked-items* '(darkjak pass-red gun-red gun-yellow lens gear shard gun-turret
+(define *ap-tracked-items* '(sidekick darkjak pass-red gun-red gun-yellow lens gear shard gun-turret
                               pass-yellow pass-green gun-upgrade-speed pass-air-train gun-blue
                               board seal-piece-1 seal-piece-2 seal-piece-3 ruby-key gun-upgrade-ammo
                               gun-dark titan-suit life-seed pass-purple pass-black gun-upgrade-damage
@@ -544,7 +547,8 @@
                               darkjak-bomb1 darkjak-invinc darkjak-giant))
 
 (define *ap-item-feature-ids*
-  '((darkjak . 13)
+  '((sidekick . 12)
+    (darkjak . 13)
     (pass-red . 18)
     (gun-red . 7)
     (gun-yellow . 6)
@@ -946,7 +950,7 @@
       (if (= (-> *ap-settings* completion-type) 2)
         (-> *ap-settings* completion-mission-count)
         (-> *ap-settings* completion-value)))
-    (set! (-> *ap-info-jak2* deathlink-enabled) (the-as uint8 (if (-> *ap-settings* deathlink?) 1 0))))
+    (set! (-> *ap-info-jak2* deathlink-enabled) (the-as uint8 (if (= (-> *ap-settings* deathlink?) #t) 1 0))))
   ;; <ap:preserve-this> poll for individually-tracked item checks (used for dual-check mode)
   (ap-poll-item-checks!)
   ;; <ap:preserve-this> autosave every 30 seconds to prevent progress loss on life resets  

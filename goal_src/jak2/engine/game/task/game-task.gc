@@ -8387,7 +8387,7 @@
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
               (and (ap-route-slums-to-market?)
-                   (logtesta? (-> *game-info* features) (game-feature gun pass-yellow sidekick))
+                   (logtesta? (-> *game-info* features) (game-feature gun sidekick))
                    )
               )
             :on-close #f
@@ -10975,7 +10975,7 @@
             :borrow '()
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
-              (logtesta? (-> *game-info* features) (game-feature pass-red pass-yellow sidekick)))
+              (logtesta? (-> *game-info* features) (game-feature pass-red pass-yellow)))
             :on-close #f
             )
           (new 'static 'game-task-node-info
@@ -12581,7 +12581,8 @@
             :info #f
             :borrow '()
             :open? (lambda ((arg0 game-task-node-info)) 
-              (ap-route-slums-to-stadium?))
+              (and (ap-route-slums-to-stadium?)
+               (logtest? (-> *game-info* features) (game-feature sidekick))))
             :on-close #f #|'(begin
                (task-open! "stadium-burning-bush-race-board-introduction")
                (task-open! "stadium-burning-bush-race-class3-introduction")

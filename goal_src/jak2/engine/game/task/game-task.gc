@@ -6841,7 +6841,7 @@
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
               (and (ap-route-slums-to-market?)
-                   (logtesta? (-> *game-info* features) (game-feature lens gear shard))
+                   (logtesta? (-> *game-info* features) (game-feature lens gear shard sidekick))
                    )
               )
             :on-close #f
@@ -6939,7 +6939,7 @@
             ;; <ap:preserve-this> added open hook to check for archipelago items.
             :open? (lambda ((arg0 game-task-node-info)) 
               (and (ap-route-slums-to-market?)
-                   (logtesta? (-> *game-info* features) (game-feature gun lens gear shard))
+                   (logtesta? (-> *game-info* features) (game-feature gun lens gear shard sidekick))
                    )
               )
             :on-close #f

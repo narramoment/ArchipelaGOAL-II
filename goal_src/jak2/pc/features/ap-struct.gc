@@ -232,165 +232,176 @@
 
 (defun ap-item-received! ((item symbol))
   (case item
-    (('gun-yellow)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-yellow))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss012")) ;; blaster mod
-        ))
-    (('gun-red)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-red))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss011")) ;; scatter gun
-        ))
-    (('gun-blue)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-blue))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss013")) ;; vulcan barrel
-        ))
-    (('gun-dark)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-dark))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss014")) ;; peace maker
-        ))
-    (('board)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-board))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "board001")) ;; jetboard
-      ))
-    (('darkjak)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak))))
-        (eval-add dummy-node)
-         (script-eval '(talker-spawn "dark001")) ;; dark jak
-        ))
-    (('gun-upgrade-speed)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-up-1))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss002")))) ;; gun speed upgrade
-    (('gun-upgrade-ammo)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-up-2))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss003")))) ;; gun ammo upgrade
-    (('gun-upgrade-damage)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-up-3))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss004")))) ;; gun damage upgrade
-    (('pass-red)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-red))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss006")))) ;; red security pass
-    (('pass-green)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-green))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss007")))) ;; green security pass
-    (('pass-yellow)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-yellow))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss008")))) ;; yellow security pass
-    (('darkjak-bomb0)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak-0))))
-        (eval-add dummy-node)
-         (script-eval '(talker-spawn "dark002")) ;; dark bomb
-        ))
-    (('darkjak-bomb1)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak-1))))
-        (eval-add dummy-node)
-         (script-eval '(talker-spawn "dark003")) ;; dark blast
-        ))
-    (('darkjak-invinc)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak-2))))
-        (eval-add dummy-node)
-         (script-eval '(talker-spawn "dark004")) ;; dark invincibility
-        ))
-    (('darkjak-giant)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak-3))))
-        (eval-add dummy-node)
-         (script-eval '(talker-spawn "dark005")) ;; dark giant
-        ))
-    (('pass-purple)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-purple))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss009")))) ;; palace/purple security pass
-    (('pass-black)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-black))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "miss010")))) ;; weapons factory/black security pass
-    (('pass-air-train)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-air-train))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "air001")) ;; air train pass
-        ))
-    (('lens)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-lens))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "lens001")))) ;; mountain lens
-    (('gear)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gear))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "gear001")))) ;; mountain gear
-    (('shard)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-shard))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "shard001")))) ;; mountain shard
-    (('ruby-key)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-ruby-key))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "ruby001")) ;; ruby key
-        ))
-    (('heart-of-mar)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-heart-of-mar))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "heart001")) ;; heart of mar
-        ))
-    (('time-map)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-time-map))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "time001")) ;; time map
-        ))
-    (('precursor-stone)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-precursor-stone))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "stone001")) ;; precursor stone
-        ))
-    (('life-seed)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-life-seed))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "seed001")) ;; life seed
-        ))
-    (('titan-suit)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-titan-suit))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "suit001")) ;; titan suit
-        ))
-    (('gun-turret)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-turret))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "turret001")) ;; gun turret
-        ))
-    (('seal-piece-1)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-seal-piece-1))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "seal001")) ;; seal piece 1
-        ))
-    (('seal-piece-2)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-seal-piece-2))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "seal002")) ;; seal piece 2
-        ))
-    (('seal-piece-3)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-seal-piece-3))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "seal003")) ;; seal piece 3
-        ))
-    (('rift-rider)
-      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-rift-rider))))
-        (eval-add dummy-node)
-        (script-eval '(talker-spawn "car001")) ;; rift rider
-        ))
-    (('sidekick)
+    (('sidekick) ;; daxter
       (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-sidekick))))
         (eval-add dummy-node)
-        (script-eval '(talker-spawn "dax001")) ;; daxter
-      ))
+        (script-eval '(talker-spawn "dax001"))
+     ))
+    (('darkjak) ;; dark jak
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "dark001"))
+     ))
+    (('pass-red) ;; red security pass
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-red))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss006"))
+     ))
+    (('gun-red) ;; scatter gun
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-red))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss011"))
+     ))
+    (('gun-yellow) ;; blaster
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-yellow))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss012"))
+     ))
+    (('lens) ;; mountain lens
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-lens))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "lens001"))
+     ))
+    (('gear) ;; mountain gear
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gear))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "gear001"))
+     ))
+    (('shard) ;; mountain shard
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-shard))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "shard001"))
+     ))
+    (('gun-turret) ;; gun turret
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-turret))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "turret001"))
+     ))
+    (('pass-yellow) ;; yellow security pass
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-yellow))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss008"))
+     ))
+    (('pass-green) ;; green security pass
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-green))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss007"))
+     ))
+    (('gun-upgrade-speed) ;; gun speed upgrade
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-up-1))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss002"))
+     ))
+    (('pass-air-train) ;; air train pass
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-air-train))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "air001"))
+     ))
+    (('gun-blue) ;; vulcan barrel
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-blue))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss013"))
+     ))
+    (('board) ;; jetboard
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-board))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "board001"))
+     ))
+    (('seal-piece-1) ;; seal piece 1
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-seal-piece-1))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "seal001"))
+     ))
+    (('seal-piece-2) ;; seal piece 2
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-seal-piece-2))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "seal002"))
+     ))
+    (('seal-piece-3) ;; seal piece 3
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-seal-piece-3))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "seal003"))
+     ))
+    (('ruby-key) ;; ruby key
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-ruby-key))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "ruby001"))
+     ))
+    (('gun-upgrade-ammo) ;; gun ammo upgrade
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-up-2))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss003"))
+     ))
+    (('gun-dark) ;; peace maker
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-dark))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss014"))
+     ))
+    (('titan-suit) ;; titan suit
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-titan-suit))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "suit001"))
+     ))
+    (('life-seed) ;; life seed
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-life-seed))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "seed001"))
+     ))
+    (('pass-purple) ;; purple security pass
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-purple))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss009"))
+     ))
+    (('pass-black) ;; black security pass
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-pass-black))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss010"))
+     ))
+    (('gun-upgrade-damage) ;; gun damage upgrade
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-gun-up-3))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "miss004"))
+     ))
+    (('heart-of-mar) ;; heart of mar
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-heart-of-mar))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "heart001"))
+     ))
+    (('time-map) ;; time map
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-time-map))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "time001"))
+     ))
+    (('rift-rider) ;; rift rider
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-rift-rider))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "car001"))
+     ))
+    (('precursor-stone) ;; precursor stone
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-precursor-stone))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "stone001"))
+     ))
+    (('darkjak-bomb0) ;; dark bomb
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak-0))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "dark002"))
+     ))
+    (('darkjak-bomb1) ;; dark blast
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak-1))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "dark003"))
+     ))
+    (('darkjak-invinc) ;; dark invincibility
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak-2))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "dark004"))
+     ))
+    (('darkjak-giant) ;; dark giant
+      (let ((dummy-node (new 'static 'game-task-node-info :add (game-task-node-command add-darkjak-3))))
+        (eval-add dummy-node)
+        (script-eval '(talker-spawn "dark005"))
+     ))
     (('dark-eco-pill)
       (sound-play "pill-pickup") ;; dark eco pill filler item
       (send-event *target* 'get-pickup (pickup-type eco-pill-dark) 5.0)
@@ -417,7 +428,8 @@
      )
     (('orb)
       (+! (-> *game-info* skill) (the float (-> *ap-settings* orbs)))
-      (+! (-> *game-info* skill-total) (the float (-> *ap-settings* orbs))))
+      (+! (-> *game-info* skill-total) (the float (-> *ap-settings* orbs)))
+     )
     )
   (ap-auto-save!)
   #t

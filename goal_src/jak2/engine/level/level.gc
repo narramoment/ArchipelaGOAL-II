@@ -2771,6 +2771,8 @@ into 7 sections, which might explain the weird sizes in the center.
         )
       )
     )
+  ;; <ap:preserve-this> remove text to bring the mod closer to retail mode
+  #|
   (when (= *cheat-mode* 'debug)
     (dotimes (s5-3 (-> this length))
       (let ((v1-96 (-> this level s5-3)))
@@ -2785,6 +2787,7 @@ into 7 sections, which might explain the weird sizes in the center.
         )
       )
     )
+  |#
   (countdown (v1-100 LEVEL_MAX)
     (when (-> this level v1-100 inside-boxes)
       (set! v1-101 #f)

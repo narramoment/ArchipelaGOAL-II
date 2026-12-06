@@ -2383,19 +2383,25 @@
     ;; og:preserve-this
     (#when PC_PORT
       (set! (-> self post-hook) #f))
+    ;; <ap:preserve-this> remove text to bring the mod closer to retail mode
     (until #f
+    #|
       (if *debug-segment*
           (format *stdcon0* "task-manager: alive task ~A~%" (game-task->string (-> self node-info task)))
           )
+    |#
       (suspend)
       )
     #f
     )
   ;; og:preserve-this added this so we can see it during the code-hook
   :post (behavior ()
+    ;; <ap:preserve-this> remove text to bring the mod closer to retail mode
+    #|
     (if *debug-segment*
         (format *stdcon0* "task-manager: alive in code task ~A~%" (game-task->string (-> self node-info task)))
         )
+    |#
     )
   )
 

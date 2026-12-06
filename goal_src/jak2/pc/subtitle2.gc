@@ -425,9 +425,11 @@
   (dotimes (i PC_SUBTITLE_QUEUE_SIZE)
     (when (-> self queue i gui)
       (let ((pos (current-subtitle2-pos (-> self queue i id))))
+        ;; <ap:note> disable text for subtitles, bringing the mod closer to retail mode
+        #|
         (when (and (zero? q) *debug-segment*)
             (format *stdcon0* "subtitle pos: ~3L~D~0L (~S)~%" (the int pos) (-> self queue i gui name)))
-
+        |#
         (let ((scene (get-scene-by-name *subtitle2-text* (-> self queue i gui name))))
         (when scene
           (dotimes (ii PC_SUBTITLE_QUEUE_MAX_LINES)

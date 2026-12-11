@@ -1122,14 +1122,13 @@
        (let ((gp-3 (scene-decode-continue (the-as basic (-> self scene end-point-obj)))))
          (when gp-3
            (set-continue! *game-info* gp-3 #f)
-           (send-event *target* 'continue gp-3)
-           )
-         )
-       )
+           (cond
+            ((logtest? (-> gp-3 flags) (continue-flags pilot-dax))
+             (initialize! *game-info* 'die (the-as game-save #f) (the-as string #f)))
+            (else
+              (send-event *target* 'continue gp-3))))))
       (else
-        (send-event *target* 'trans 'restore (-> self old-target-pos))
-        )
-      )
+          (send-event *target* 'trans 'restore (-> self old-target-pos))))
     (if (and (-> self scene) (-> self scene save))
         (auto-save-user)
         )

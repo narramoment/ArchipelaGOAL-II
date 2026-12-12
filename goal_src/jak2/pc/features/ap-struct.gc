@@ -443,7 +443,7 @@
 (defun ap-item-checked? ((item symbol))
   (case item ;; sorted by chronological progression
     (('sidekick) ;; daxter
-      (task-node-closed? (game-task-node fortress-escape-start))
+      (task-node-closed? (game-task-node fortress-escape-introduction))
       ) 
     (('darkjak) ;; dark jak
       (task-node-closed? (game-task-node city-help-kid-resolution))

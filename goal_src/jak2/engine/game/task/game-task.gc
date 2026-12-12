@@ -6531,6 +6531,13 @@
             :task (game-task canyon-insert-items)
             :name "canyon-insert-items-introduction"
             :when-open (new 'static 'boxed-array :type game-task-event
+              ;; <ap:note> add in a actor so that the game can recognize we need to play THIS specific cutscene for this node
+              (new 'static 'game-task-event
+                :actor (game-task-actor onin-onintent)
+                :action (game-task-action say)
+                :tex (game-task-icon gaticon-02)
+                :scene "canyon-insert-items-intro"
+                )
               (new 'static 'game-task-event
                 :actor (game-task-actor minimap)
                 :action (game-task-action show)

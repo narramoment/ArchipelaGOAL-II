@@ -3608,3 +3608,513 @@
     :save #t
     )
   )
+
+;; <ap:preserve-this> im a goofy fucking goober. add this shit so it works LMAO
+(scene-method-16
+  (new 'static 'scene
+    :name "canyon-insert-items-intro"
+    :extra #f
+    :info #f
+    :mask-to-clear (process-mask movie enemy platform projectile)
+    :entity "scene-stage-32"
+    :art-group "scenecamera"
+    :anim "city-play-onin-game-res"
+    :parts 13
+    :command-list '((0
+        (fadein (frame-time (new 'static 'bfloat :data 3.0)))
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LthumbC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LindexC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LmiddleC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LringC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LpinkyC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RthumbC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RindexC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RmiddleC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RringC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RpinkyC"
+          track
+          #t
+          duration
+          (frame-range 0 120)
+          )
+        (part-tracker
+          "group-onintent-seal-of-mar-glow-small"
+          entity
+          "seal-of-mar"
+          joint
+          "top"
+          track
+          #t
+          duration
+          (frame-range 0 86)
+          )
+        (part-tracker
+          "group-onintent-seal-of-mar-glow-small"
+          entity
+          "seal-of-mar"
+          joint
+          "bottom"
+          track
+          #t
+          duration
+          (frame-range 0 86)
+          )
+        (part-tracker
+          "group-onintent-seal-of-mar-glow"
+          entity
+          "seal-of-mar"
+          joint
+          "base"
+          track
+          #t
+          duration
+          (frame-range 0 1170)
+          )
+        )
+      (76 (part-tracker
+            "group-onintent-seal-of-mar-flash"
+            entity
+            "seal-of-mar"
+            joint
+            "base"
+            track
+            #t
+            duration
+            (frame-time 1)
+            )
+          )
+      (251
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LthumbC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LindexC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LmiddleC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LringC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LpinkyC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RthumbC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RindexC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RmiddleC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RringC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RpinkyC"
+          track
+          #t
+          duration
+          (frame-range 251 365)
+          )
+        )
+      (936
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RthumbC"
+          track
+          #t
+          duration
+          (frame-range 936 1020)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RindexC"
+          track
+          #t
+          duration
+          (frame-range 936 1020)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RmiddleC"
+          track
+          #t
+          duration
+          (frame-range 936 1020)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RringC"
+          track
+          #t
+          duration
+          (frame-range 936 1020)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "RpinkyC"
+          track
+          #t
+          duration
+          (frame-range 936 1020)
+          )
+        )
+      (990
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LthumbC"
+          track
+          #t
+          duration
+          (frame-range 990 1020)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LindexC"
+          track
+          #t
+          duration
+          (frame-range 990 1020)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LmiddleC"
+          track
+          #t
+          duration
+          (frame-range 990 1020)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LringC"
+          track
+          #t
+          duration
+          (frame-range 990 1020)
+          )
+        (part-tracker
+          "group-onin-small-finger-effect"
+          entity
+          "onin-highres"
+          joint
+          "LpinkyC"
+          track
+          #t
+          duration
+          (frame-range 990 1020)
+          )
+        )
+      (1160 (fadeout (frame-time (new 'static 'bfloat :data 10.0))))
+      (10000 (task-close! "canyon-insert-items-introduction")) ;; <ap:preserve-this> start canyon mission.
+      )
+    :cut-list '(121 251 366 536 681 761 866 936 1021 1101)
+    :wait-ground-time (seconds 1)
+    :draw-target #f
+    :abort #t
+    :actor (new 'static 'boxed-array :type scene-actor
+      (new 'static 'scene-actor
+        :name "scenecamera"
+        :level #f
+        :art-group "skel-scenecamera"
+        :prefix ""
+        :draw-frames '((min max))
+        :scissor-frames '()
+        :camera 4
+        :shadow-flags -1
+        :shadow-volume-joint #f
+        )
+      (new 'static 'scene-actor
+        :name "particleman"
+        :level 'onintent
+        :art-group "skel-particleman"
+        :prefix ""
+        :draw-frames '((min max))
+        :scissor-frames '()
+        :shadow-flags -1
+        :shadow-volume-joint #f
+        )
+      (new 'static 'scene-actor
+        :name "sidekick-highres"
+        :level 'onintent
+        :art-group "skel-sidekick-highres"
+        :prefix ""
+        :draw-frames '((min max))
+        :scissor-frames '()
+        :light-index #xa
+        :flags #x1
+        :shadow-flags -1
+        :shadow-volume-joint #f
+        )
+      (new 'static 'scene-actor
+        :name "jak-highres"
+        :level 'onintent
+        :art-group "skel-jak-highres"
+        :prefix ""
+        :draw-frames '((121 max))
+        :scissor-frames '()
+        :light-index #xa
+        :flags #x1
+        :shadow-flags -1
+        :shadow-volume-joint #f
+        )
+      (new 'static 'scene-actor
+        :name "onin-highres"
+        :level 'onintent
+        :art-group "skel-onin-highres"
+        :prefix ""
+        :draw-frames '((min max))
+        :scissor-frames '()
+        :light-index #xa
+        :flags #x1
+        :shadow-flags -1
+        :shadow-volume-joint #f
+        )
+      (new 'static 'scene-actor
+        :name "pecker-highres"
+        :level 'onintent
+        :art-group "skel-pecker-highres"
+        :prefix ""
+        :draw-frames '((min max))
+        :scissor-frames '()
+        :light-index #xa
+        :flags #x1
+        :shadow-flags -1
+        :shadow-volume-joint #f
+        )
+      (new 'static 'scene-actor
+        :name "kor-highres"
+        :level 'ltentob
+        :art-group "skel-kor-highres"
+        :prefix ""
+        :draw-frames '((min 121) (251 936) (1021 max))
+        :scissor-frames '()
+        :light-index #xa
+        :flags #x1
+        :shadow-flags -1
+        :shadow-volume-joint #f
+        )
+      (new 'static 'scene-actor
+        :name "seal-of-mar"
+        :level 'ltentob
+        :art-group "skel-seal-of-mar"
+        :prefix ""
+        :draw-frames '((min max))
+        :scissor-frames '()
+        :light-index #xa
+        :flags #x1
+        :shadow-flags -1
+        :shadow-volume-joint #f
+        )
+      )
+    :load-point-obj "onintent-start"
+    :end-point-obj "onintent-start"
+    :borrow '((onintent 0 ltentob display))
+    :sfx-volume -1.0
+    :ambient-volume -1.0
+    :music-volume -1.0
+    :blackout-end #t
+    :peaceful #t
+    :music-delay 1500.0
+    :save #t
+    )
+  )

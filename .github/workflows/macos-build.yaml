@@ -41,28 +41,20 @@ jobs:
         env:
           HOMEBREW_NO_INSTALL_CLEANUP: 1
           HOMEBREW_NO_ANALYTICS: 1
+          HOMEBREW_NO_INSTALL_UPGRADE: 1
         run: |
           if ! brew install ninja nasm; then
             brew update
             brew install ninja nasm
           fi
 
-      - name: Setup sccache
-        uses: hendrikmuhs/ccache-action@v1.2.23
-        with:
-          variant: sccache
-          key: macos-15-intel-${{ inputs.cachePrefix }}-${{ inputs.cmakePreset }}-${{ github.sha }}
-          restore-keys: macos-15-intel-${{ inputs.cachePrefix }}-${{ inputs.cmakePreset }}
-          max-size: 1000M
 
       - name: CMake Generation
         env:
           CC: clang
           CXX: clang++
         run: |
-          cmake -B build --preset=${{ inputs.cmakePreset }} \
-            -DCMAKE_C_COMPILER_LAUNCHER=sccache \
-            -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+          cmake -B build --preset=${{ inputs.cmakePreset }}
 
       - name: Build Project
         run: cmake --build build --parallel $((`sysctl -n hw.logicalcpu`))

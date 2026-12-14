@@ -433,7 +433,7 @@
              )
           )
         )
-      (300 talker-spawn "notice02")
+      (300 (talker-spawn "notice02"))
       (315 (apply ,(lambda () (set-oracle-purple-flag! #f))))
       (440 (fadeout (frame-time-30 (new 'static 'bfloat :data 10.0))))
       (10000

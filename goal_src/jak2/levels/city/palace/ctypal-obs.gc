@@ -149,7 +149,7 @@ This commonly includes things such as:
     ;; (when (task-node-closed? (game-task-node canyon-insert-items-resolution))
     ;;   (format 0 "~A canyon-insert-items-resolution done~%" (-> self name))
      (when (and (ap-route-slums-to-market?)
-               (logtesta? (-> *game-info* features) (game-feature lens gear shard)))
+               (logtesta? (-> *game-info* features) (game-feature lens gear shard sidekick)))
       (format 0 "~A tomb access unlocked~%" (-> self name))
       (logclear! (-> self draw status) (draw-control-status no-draw))
       (go-virtual done)

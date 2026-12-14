@@ -266,6 +266,7 @@
 
 ;; WARN: Return type mismatch object vs none.
 (defbehavior mech-init mech ((arg0 entity-actor) (arg1 matrix3) (arg2 handle) (arg3 float))
+  (stack-size-set! (-> self main-thread) 512)
   (let ((s2-0 (new 'process 'collide-shape-moving self (collide-list-enum usually-hit-by-player))))
     (set! (-> s2-0 dynam) (copy *standard-dynamics* 'process))
     (set! (-> s2-0 reaction) cshape-reaction-default)

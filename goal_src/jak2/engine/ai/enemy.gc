@@ -1109,7 +1109,7 @@
       ((and (or (and (-> self entity) (logtest? (-> self entity extra perm status) (entity-perm-status save)))
                 (not (-> self entity))
                 )
-            (not (or (task-node-closed? (game-task-node city-win-introduction))
+            (not (or #t
                      (logtest? (-> *game-info* secrets) (game-secrets hero-mode))
                      )
                  )
@@ -1171,7 +1171,7 @@
       ((and (or (and (-> this entity) (logtest? (-> this entity extra perm status) (entity-perm-status save)))
                 (not (-> this entity))
                 )
-            (not (or (task-node-closed? (game-task-node city-win-introduction))
+            (not (or #t
                      (logtest? (-> *game-info* secrets) (game-secrets hero-mode))
                      )
                  )
@@ -3314,7 +3314,7 @@
                (or (and (not (and (-> this entity) (logtest? (-> this entity extra perm status) (entity-perm-status save))))
                         (-> this entity)
                         )
-                   (task-node-closed? (game-task-node city-win-introduction))
+                   #t
                    (logtest? (-> *game-info* secrets) (game-secrets hero-mode))
                    )
                )

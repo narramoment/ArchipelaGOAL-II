@@ -6490,8 +6490,13 @@
             :on-open #f
             :info #f
             :borrow '()
-            :open? (lambda ((arg0 game-task-node-info)) 
-              (ap-route-slums-to-market?))
+            :open? (lambda ((arg0 game-task-node-info))
+            ;; <ap:preserve-this> add check for ap items AND mission completion so this doesn't lock you out of other missions            
+              (and (ap-route-slums-to-market?)
+                   (task-node-closed? (game-task-node mountain-collection-resolution))
+                   (task-node-closed? (game-task-node dig-find-totem-resolution))
+                   (task-node-closed? (game-task-node canyon-insert-items-resolution))
+                   (task-node-closed? (game-task-node forest-protect-resolution))))
             :on-close #f
             )
           (new 'static 'game-task-node-info
@@ -6523,7 +6528,13 @@
             :on-open #f
             :info #f
             :borrow '((onintent 0 ltentob display))
-            :open? #f
+            ;; <ap:preserve-this> add check for ap items AND mission completion so this doesn't lock you out of other missions
+            :open? (lambda ((arg0 game-task-node-info)) 
+              (and (ap-route-slums-to-market?)
+                   (task-node-closed? (game-task-node mountain-collection-resolution))
+                   (task-node-closed? (game-task-node dig-find-totem-resolution))
+                   (task-node-closed? (game-task-node canyon-insert-items-resolution))
+                   (task-node-closed? (game-task-node forest-protect-resolution))))
             :on-close #f
             )
           (new 'static 'game-task-node-info

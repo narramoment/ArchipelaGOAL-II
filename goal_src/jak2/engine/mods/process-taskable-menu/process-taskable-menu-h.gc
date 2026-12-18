@@ -366,7 +366,8 @@
       :event-idx 0
       :continue "onintent-start"
       :text-id (text-id progress-missions-forest-protect)
-      :allow-when (lambda () (task-node-open? (game-task-node forest-protect-introduction)))
+      :allow-when (lambda () (or (task-node-open? (game-task-node forest-protect-introduction))
+                                 (task-node-open? (game-task-node forest-protect-meeting))))
       :forbid-when (lambda () (task-node-closed? (game-task-node forest-protect-resolution)))
       )
     (static-taskable-menu-entry
@@ -374,8 +375,19 @@
       :event-idx 0
       :continue "onintent-start"
       :text-id (text-id progress-missions-onin-game)
-      :allow-when (lambda () (task-node-open? (game-task-node city-play-onin-game-skill)))
-      :forbid-when (lambda () (task-node-closed? (game-task-node city-play-onin-game-skill)))
+      ;; <ap:preserve-this> change this to only be active when everything else is either completed
+      :allow-when (lambda () (and (task-node-open? (game-task-node city-play-onin-game-skill))
+                                  (task-node-closed? (game-task-node mountain-collection-resolution))
+                                  (task-node-closed? (game-task-node dig-find-totem-resolution))
+                                  (task-node-closed? (game-task-node city-play-onin-game-resolution))
+                                  (task-node-closed? (game-task-node canyon-insert-items-resolution))
+                                  (task-node-closed? (game-task-node forest-protect-resolution))))
+      :forbid-when (lambda () (or (task-node-closed? (game-task-node city-play-onin-game-skill))
+                                  (not (task-node-closed? (game-task-node mountain-collection-resolution)))
+                                  (not (task-node-closed? (game-task-node dig-find-totem-resolution)))
+                                  (not (task-node-closed? (game-task-node city-play-onin-game-resolution)))
+                                  (not (task-node-closed? (game-task-node canyon-insert-items-resolution)))
+                                  (not (task-node-closed? (game-task-node forest-protect-resolution)))))
       )
     )
 )

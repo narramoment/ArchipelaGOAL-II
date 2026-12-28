@@ -1,8 +1,11 @@
 #include "kscheme.h"
 
+#include "common/versions/versions.h"
+
 #include "game/kernel/common/fileio.h"
 #include "game/kernel/common/kmalloc.h"
 #include "game/kernel/common/kprint.h"
+#include "game/runtime.h"
 
 // total number of symbols in the table
 s32 NumSymbols;
@@ -28,6 +31,8 @@ u32 FastLink;
 // but is enabled when loading the engine.
 Ptr<u32> EnableMethodSet;
 
+bool Crc32_Initialized_W;
+
 void kscheme_init_globals_common() {
   SymbolTable2.offset = 0;
   LastSymbol.offset = 0;
@@ -38,10 +43,11 @@ void kscheme_init_globals_common() {
   }
   EnableMethodSet.offset = 0;
   FastLink = 0;
+  Crc32_Initialized_W = false;
 }
 
 /*!
- * Initialize CRC Table.
+ * Initialize CRC Table for Jak 1, 2 and 3.
  */
 void init_crc() {
   for (u32 i = 0; i < 0x100; i++) {
@@ -54,12 +60,42 @@ void init_crc() {
 }
 
 /*!
+ * Initialize CRC Table for JakX.
+ */
+void init_crc_jakx() {
+  for (u32 i = 0; i < 0x100; i++) {
+    u32 n = i;
+    for (u32 j = 0; j < 8; j++) {
+      n = ((n & 1) != 0) ? (n >> 1) ^ REVERSED_CRC_POLY : (n >> 1);
+    }
+    crc_table[i] = n;
+  }
+}
+
+/*!
  * Take the CRC32 hash of some data
  */
 u32 crc32(const u8* data, s32 size) {
-  uint32_t crc = 0;
-  for (int i = size; i != 0; i--, data++) {
-    crc = crc_table[crc >> 24] ^ ((crc << 8) | *data);
+  if (!Crc32_Initialized_W) {
+    // Regardless of game version, only need to set up CRC table once.
+    if (g_game_version == GameVersion::JakX)
+      init_crc_jakx();
+    else
+      init_crc();
+    Crc32_Initialized_W = true;
+  }
+
+  uint32_t crc;
+  if (g_game_version == GameVersion::JakX) {
+    crc = 0xffffffff;
+    for (int i = size; i > 0; i--, data++) {
+      crc = crc_table[crc & 0xff ^ (unsigned int)*data] ^ (crc >> 8);
+    }
+  } else {
+    crc = 0;
+    for (int i = size; i != 0; i--, data++) {
+      crc = crc_table[crc >> 24] ^ ((crc << 8) | *data);
+    }
   }
 
   ASSERT(~crc);
@@ -84,7 +120,39 @@ u64 goal_malloc(u32 heap, u32 size, u32 flags, u32 name) {
 
 extern "C" {
 // defined in asm_funcs.asm
-#ifdef __linux__
+#ifdef __aarch64__
+#ifdef __APPLE__
+uint64_t _call_goal_asm_arm64(u64 a0,
+                              u64 a1,
+                              u64 a2,
+                              void* fptr,
+                              void* st_ptr,
+                              void* offset,
+                              void* exec_offset) asm("_call_goal_asm_arm64");
+uint64_t _call_goal_on_stack_asm_arm64(u64 rsp,
+                                       u64 u0,
+                                       u64 u1,
+                                       void* fptr,
+                                       void* st_ptr,
+                                       void* offset,
+                                       void* exec_offset) asm("_call_goal_on_stack_asm_arm64");
+#else
+uint64_t _call_goal_asm_arm64(u64 a0,
+                              u64 a1,
+                              u64 a2,
+                              void* fptr,
+                              void* st_ptr,
+                              void* offset,
+                              void* exec_offset);
+uint64_t _call_goal_on_stack_asm_arm64(u64 rsp,
+                                       u64 u0,
+                                       u64 u1,
+                                       void* fptr,
+                                       void* st_ptr,
+                                       void* offset,
+                                       void* exec_offset);
+#endif
+#elif defined __linux__
 uint64_t _call_goal_asm_systemv(u64 a0, u64 a1, u64 a2, void* fptr, void* st_ptr, void* offset);
 uint64_t _call_goal_on_stack_asm_systemv(u64 rsp,
                                          u64 u0,
@@ -115,13 +183,20 @@ u64 call_goal(Ptr<Function> f, u64 a, u64 b, u64 c, u64 st, void* offset) {
   // auto st_ptr = (void*)((uint8_t*)(offset) + st); updated for the new compiler!
   void* st_ptr = (void*)st;
 
-  void* fptr = f.c();
-#ifdef __linux__
+  [[maybe_unused]] void* fptr = f.c();
+#ifdef __aarch64__
+  // use the executable mapping for the function and GOAL base
+  return _call_goal_asm_arm64(a, b, c, (void*)(g_ee_main_mem_exec + f.offset), st_ptr, offset,
+                              g_ee_main_mem_exec);
+#elif defined __linux__
   return _call_goal_asm_systemv(a, b, c, fptr, st_ptr, offset);
 #elif defined __APPLE__ && defined __x86_64__
   return _call_goal_asm_systemv(a, b, c, fptr, st_ptr, offset);
 #elif _WIN32
   return _call_goal_asm_win32(a, b, c, fptr, st_ptr, offset);
+#else
+  ASSERT_MSG(false, "call_goal: no GOAL call trampoline for this architecture or platform");
+  return 0;
 #endif
 }
 
@@ -131,13 +206,20 @@ u64 call_goal(Ptr<Function> f, u64 a, u64 b, u64 c, u64 st, void* offset) {
 u64 call_goal_on_stack(Ptr<Function> f, u64 rsp, u64 st, void* offset) {
   void* st_ptr = (void*)st;
 
-  void* fptr = f.c();
-#ifdef __linux__
+  [[maybe_unused]] void* fptr = f.c();
+#ifdef __aarch64__
+  return _call_goal_on_stack_asm_arm64(rsp, 0, 0, (void*)(g_ee_main_mem_exec + f.offset), st_ptr,
+                                       offset, g_ee_main_mem_exec);
+#elif defined __linux__
   return _call_goal_on_stack_asm_systemv(rsp, 0, 0, fptr, st_ptr, offset);
 #elif defined __APPLE__ && defined __x86_64__
   return _call_goal_on_stack_asm_systemv(rsp, 0, 0, fptr, st_ptr, offset);
 #elif _WIN32
   return _call_goal_on_stack_asm_win32(rsp, fptr, st_ptr, offset);
+#else
+  ASSERT_MSG(false,
+             "call_goal_on_stack: no GOAL call trampoline for this architecture or platform");
+  return 0;
 #endif
 }
 

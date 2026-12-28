@@ -8,6 +8,7 @@
 #include "common/symbols.h"
 
 #include "game/kernel/common/Symbol4.h"
+#include "game/kernel/common/codegen.h"
 #include "game/kernel/common/fileio.h"
 #include "game/kernel/common/kdsnetm.h"
 #include "game/kernel/common/klink.h"
@@ -21,6 +22,7 @@
 #include "game/kernel/jakx/klisten.h"
 #include "game/kernel/jakx/kmachine.h"
 #include "game/kernel/jakx/kmalloc.h"
+#include "game/kernel/jakx/kmemcard.h"
 #include "game/kernel/jakx/kprint.h"
 
 #define JAKX_HASH_TABLE
@@ -94,21 +96,25 @@ u64 alloc_from_heap(u32 heap_symbol, u32 type, s32 size, u32 pp) {
 
     return kmalloc(heap_ptr, size, KMALLOC_MEMSET, gstr->data()).offset;
   } else if (heap_symbol == s7.offset + FIX_SYM_PROCESS_TYPE) {
-    u32 start = *Ptr<u32>(pp + 0x64);
-    u32 heapEnd = *Ptr<u32>(pp + 0x60);
+    u32 start = *Ptr<u32>(pp + 0x74);
+    u32 heapEnd = *Ptr<u32>(pp + 0x70);
     u32 allocEnd = start + aligned_size;
 
     if (allocEnd < heapEnd) {
-      *Ptr<u32>(pp + 0x64) = allocEnd;
+      *Ptr<u32>(pp + 0x74) = allocEnd;
       memset(Ptr<u8>(start).c(), 0, aligned_size);
       return start;
     } else {
-      MsgErr("kmalloc: !alloc mem in heap for #<process @ #x%x> (%d bytes)\n", pp, aligned_size);
+      MsgErr("kmalloc: !alloc mem in heap for #<process @ #x%x> (%d bytes / %d bytes free)\n", pp,
+             aligned_size, heapEnd - start);
       return 0;
     }
   } else if (heap_symbol == s7.offset + FIX_SYM_SCRATCH) {
-    ASSERT(false);  // nyi, I think unused.
-    return 0;
+    auto& scratch_top = *Ptr<u32>(s7.offset + FIX_SYM_SCRATCH_TOP - 1);
+    u32 start = scratch_top;
+    scratch_top += aligned_size;
+    memset(Ptr<u8>(start).c(), 0, (size_t)aligned_size);
+    return start;
   } else {
     memset(Ptr<u8>(heap_symbol).c(), 0, aligned_size);  // treat it as a stack address
     return heap_symbol;
@@ -301,10 +307,14 @@ Ptr<Function> make_function_from_c_systemv(void* func, bool arg3_is_pp) {
   auto trampoline_function_addr = _arg_call_arm64;
 #endif
   auto trampoline = (u8*)&trampoline_function_addr;
-  // TODO - x86 code still being emitted below
 
-  // movabs rax, target_function
   int offset = 0;
+#ifdef __aarch64__
+  u64 tramp;
+  memcpy(&tramp, trampoline, 8);
+  offset = emit_arm64_c_stub(mem.c(), (u64)func, tramp, arg3_is_pp);
+#else
+  // movabs rax, target_function
   mem.c()[offset++] = 0x48;
   mem.c()[offset++] = 0xb8;
   for (int i = 0; i < 8; i++) {
@@ -332,8 +342,9 @@ Ptr<Function> make_function_from_c_systemv(void* func, bool arg3_is_pp) {
   mem.c()[offset++] = 0xff;
   mem.c()[offset++] = 0xe0;
   // the asm function's ret will return to the caller of this (GOAL code) directlyz.
+#endif
 
-  // CacheFlush(mem, 0x34);
+  flush_icache_goal(mem.offset, offset);
 
   return mem.cast<Function>();
 }
@@ -414,8 +425,13 @@ Ptr<Function> make_stack_arg_function_from_c_systemv(void* func) {
 #endif
   auto trampoline = (u8*)&trampoline_function_addr;
 
-  // movabs rax, target_function
   int offset = 0;
+#ifdef __aarch64__
+  u64 tramp;
+  memcpy(&tramp, trampoline, 8);
+  offset = emit_arm64_c_stub(mem.c(), (u64)func, tramp, false);
+#else
+  // movabs rax, target_function
   mem.c()[offset++] = 0x48;
   mem.c()[offset++] = 0xb8;
   for (int i = 0; i < 8; i++) {
@@ -435,8 +451,9 @@ Ptr<Function> make_stack_arg_function_from_c_systemv(void* func) {
   // jmp rax
   mem.c()[offset++] = 0xff;
   mem.c()[offset++] = 0xe0;
+#endif
 
-  // CacheFlush(mem, 0x34);
+  flush_icache_goal(mem.offset, offset);
 
   return mem.cast<Function>();
 }
@@ -517,9 +534,9 @@ Ptr<Function> make_nothing_func() {
   auto mem = Ptr<u8>(alloc_heap_object(s7.offset + FIX_SYM_GLOBAL_HEAP,
                                        u32_in_fixed_sym(FIX_SYM_FUNCTION_TYPE), 0x14, UNKNOWN_PP));
 
-  // a single x86-64 ret.
-  mem.c()[0] = 0xc3;
-  // CacheFlush(mem, 8);
+  const int written = emit_return_stub(mem.c());
+  // flush the executable view
+  flush_icache_goal(mem.offset, written);
   return mem.cast<Function>();
 }
 
@@ -529,12 +546,8 @@ Ptr<Function> make_nothing_func() {
 Ptr<Function> make_zero_func() {
   auto mem = Ptr<u8>(alloc_heap_object(s7.offset + FIX_SYM_GLOBAL_HEAP,
                                        u32_in_fixed_sym(FIX_SYM_FUNCTION_TYPE), 0x14, UNKNOWN_PP));
-  // xor eax, eax
-  mem.c()[0] = 0x31;
-  mem.c()[1] = 0xc0;
-  // ret
-  mem.c()[2] = 0xc3;
-  // CacheFlush(mem, 8);
+  const int written = emit_zero_stub(mem.c());
+  flush_icache_goal(mem.offset, written);
   return mem.cast<Function>();
 }
 
@@ -1875,14 +1888,14 @@ int InitHeapAndSymbol() {
   make_stack_arg_function_symbol_from_c("link-begin", (void*)link_begin);
   make_function_symbol_from_c("link-resume", (void*)link_resume);
   make_function_symbol_from_c("sql-query", (void*)sql_query_sync);
-  make_function_symbol_from_c("mc-run", (void*)MC_run);
-  make_function_symbol_from_c("mc-format", (void*)MC_format);
-  make_function_symbol_from_c("mc-unformat", (void*)MC_unformat);
-  make_function_symbol_from_c("mc-create-file", (void*)MC_createfile);
-  make_function_symbol_from_c("mc-save", (void*)MC_save);
-  make_function_symbol_from_c("mc-load", (void*)MC_load);
-  make_function_symbol_from_c("mc-check-result", (void*)MC_check_result);
-  make_function_symbol_from_c("mc-get-slot-info", (void*)MC_get_status);
+  make_function_symbol_from_c("mc-run", (void*)jakx::MC_run);
+  make_function_symbol_from_c("mc-format", (void*)jakx::MC_format);
+  make_function_symbol_from_c("mc-unformat", (void*)jakx::MC_unformat);
+  make_function_symbol_from_c("mc-create-file", (void*)jakx::MC_createfile);
+  make_function_symbol_from_c("mc-save", (void*)jakx::MC_save);
+  make_function_symbol_from_c("mc-load", (void*)jakx::MC_load);
+  make_function_symbol_from_c("mc-check-result", (void*)jakx::MC_check_result);
+  make_function_symbol_from_c("mc-get-slot-info", (void*)jakx::MC_get_status);
   make_function_symbol_from_c("mc-makefile", (void*)MC_makefile);
   make_function_symbol_from_c("kset-language", (void*)MC_set_language);
 

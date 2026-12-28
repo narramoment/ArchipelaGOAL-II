@@ -39,7 +39,7 @@ some special effect code, then sent to the prim renderer to be drawn."
   "Base class for prim-strip."
   ()
   (:methods
-    (generate-dma! (_type_ matrix) none)
+    (generate-dma! (_type_ matrix int) none)
     )
   )
 
@@ -47,12 +47,12 @@ some special effect code, then sent to the prim renderer to be drawn."
 (deftype prim-client (basic)
   ()
   (:methods
-    (prim-client-method-9 (_type_) none)
+    (build-prim-strip! (_type_) none)
     )
   )
 
 
-(defmethod prim-client-method-9 ((this prim-client))
+(defmethod build-prim-strip! ((this prim-client))
   0
   (none)
   )
@@ -62,7 +62,7 @@ some special effect code, then sent to the prim renderer to be drawn."
 These are owned by the thing submitting to prim, not the prim renderer itself."
   ((flags                prim-flags)
    (tex-name             basic)
-   (tex                  basic)
+   (tex                  texture)
    (tex-id               texture-id)
    (adnops               gs-adcmd     2 :inline)
    (data0                gs-test      :overlay-at (-> adnops 0 word 0))
@@ -75,8 +75,8 @@ These are owned by the thing submitting to prim, not the prim renderer itself."
    (texture-index        int8)
    (num-verts            uint16)
    (allocated-num-verts  uint16)
-   (last-tex-id          uint32)
-   (data                 prim-vertex  :dynamic)
+   (last-tex-id          texture-id)
+   (data                 prim-vertex  :inline :dynamic)
    )
   (:methods
     (new (symbol type int texture-id string) _type_)
@@ -119,17 +119,17 @@ These are owned by the thing submitting to prim, not the prim renderer itself."
       (set! (-> s5-0 texture-index) 4)
       (let ((f0-1 (/ 1.0 (the float (/ (+ arg0 -1) 2)))))
         (dotimes (v1-22 arg0)
-          (let ((a0-6 (&+ (-> s5-0 data) (* v1-22 32))))
-            (set! (-> a0-6 0) (the-as prim-vertex (* (the float (/ v1-22 2)) f0-1)))
-            (set! (-> a0-6 1) (the-as prim-vertex (the float (logand v1-22 1))))
-            (set! (-> a0-6 2) (the-as prim-vertex 0.0))
-            (set! (-> a0-6 3) (the-as prim-vertex 0.0))
+          (let ((a0-6 (-> s5-0 data v1-22)))
+            (set! (-> a0-6 stq x) (* (the float (/ v1-22 2)) f0-1))
+            (set! (-> a0-6 stq y) (the float (logand v1-22 1)))
+            (set! (-> a0-6 stq z) 0.0)
+            (set! (-> a0-6 col) (the-as rgba 0.0))
             )
           (set! (-> (the-as (inline-array prim-vertex) (+ (the-as uint s5-0) (* v1-22 32))) 3 stq z)
                 (the-as float (the-as uint #x80808080))
                 )
           (set-vector!
-            (the-as vector (+ (the-as uint (the-as vector (&-> s5-0 data 4))) (* v1-22 32)))
+            (the-as vector (+ (the-as uint (the-as vector (-> s5-0 data 0 pos))) (* v1-22 32)))
             (* 4096.0 (the float (/ v1-22 2)))
             (* 4096.0 (the float (logand v1-22 1)))
             0.0
@@ -169,6 +169,6 @@ These are owned by the thing submitting to prim, not the prim renderer itself."
    (sinks         prim-sink        114 :inline)
    )
   (:methods
-    (prim-work-method-9 () none)
+    (reset! (_type_) none)
     )
   )

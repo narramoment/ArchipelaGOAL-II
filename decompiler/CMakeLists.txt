@@ -9,6 +9,7 @@ add_library(
         analysis/find_defpartgroup.cpp
         analysis/find_defstates.cpp
         analysis/find_skelgroups.cpp
+        analysis/find_sound_info.cpp
         analysis/inline_asm_rewrite.cpp
         analysis/insert_lets.cpp
         analysis/label_types.cpp
@@ -101,6 +102,7 @@ target_link_libraries(decomp
         stb_image
         xdelta3
         tiny_gltf
+        sound
 )
 
 add_executable(decompiler
@@ -112,7 +114,9 @@ target_link_libraries(decompiler
         lzokay
         fmt
         stb_image
-        tiny_gltf)
+        tiny_gltf
+        sound
+)
 
 
 add_executable(extractor
@@ -125,4 +129,6 @@ target_link_libraries(extractor
         fmt
         compiler
         stb_image
-        tiny_gltf)
+        tiny_gltf
+        sound
+)

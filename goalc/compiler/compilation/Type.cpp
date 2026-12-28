@@ -270,7 +270,8 @@ Val* Compiler::generate_inspector_for_structure_type(const goos::Object& form,
   IRegConstraint constraint;
   constraint.instr_idx = 0;             // constraint at the start of the function
   constraint.ireg = input_arg->ireg();  // constrain this register
-  constraint.desired_register = emitter::gRegInfo.get_gpr_arg_reg(0);  // to the first argument
+  constraint.desired_register =
+      emitter::reg_info(m_instr_set).get_gpr_arg_reg(0);  // to the first argument
   method_env->constrain(constraint);
   // Inform the compiler that `input`'s value will be written to `rdi` (first arg register)
   method_env->emit_ir<IR_ValueReset>(form, std::vector<RegVal*>{input_arg});
@@ -314,7 +315,7 @@ Val* Compiler::generate_inspector_for_structure_type(const goos::Object& form,
   }
 
   method_env->emit_ir<IR_Return>(form, method_env->make_gpr(input->type()), input,
-                                 emitter::gRegInfo.get_gpr_ret_reg());
+                                 emitter::reg_info(m_instr_set).get_gpr_ret_reg());
 
   // add this function to the object file
   auto fe = env->function_env();
@@ -351,9 +352,11 @@ Val* Compiler::generate_inspector_for_bitfield_type(const goos::Object& form,
   constraint.instr_idx = 0;             // constraint at the start of the function
   constraint.ireg = input_arg->ireg();  // constrain this register
   if (bitfield_128) {
-    constraint.desired_register = emitter::gRegInfo.get_xmm_arg_reg(0);  // to the first argument
+    constraint.desired_register =
+        emitter::reg_info(m_instr_set).get_simd_arg_reg(0);  // to the first argument
   } else {
-    constraint.desired_register = emitter::gRegInfo.get_gpr_arg_reg(0);  // to the first argument
+    constraint.desired_register =
+        emitter::reg_info(m_instr_set).get_gpr_arg_reg(0);  // to the first argument
   }
 
   method_env->constrain(constraint);
@@ -381,10 +384,10 @@ Val* Compiler::generate_inspector_for_bitfield_type(const goos::Object& form,
 
   if (bitfield_128) {
     method_env->emit_ir<IR_Return>(form, method_env->make_ireg(input->type(), RegClass::INT_128),
-                                   input, emitter::gRegInfo.get_gpr_ret_reg());
+                                   input, emitter::reg_info(m_instr_set).get_gpr_ret_reg());
   } else {
     method_env->emit_ir<IR_Return>(form, method_env->make_gpr(input->type()), input,
-                                   emitter::gRegInfo.get_gpr_ret_reg());
+                                   emitter::reg_info(m_instr_set).get_gpr_ret_reg());
   }
 
   // add this function to the object file
@@ -566,7 +569,7 @@ Val* Compiler::compile_defmethod(const goos::Object& form, const goos::Object& _
   for (auto& parm : lambda.params) {
     arg_types.push_back(parm.type);
   }
-  auto arg_regs = get_arg_registers(m_ts, arg_types);
+  auto arg_regs = get_arg_registers(m_ts, arg_types, m_instr_set);
 
   for (u32 i = 0; i < lambda.params.size(); i++) {
     IRegConstraint constr;
@@ -585,9 +588,10 @@ Val* Compiler::compile_defmethod(const goos::Object& form, const goos::Object& _
   auto behavior = method_info.type.try_get_tag("behavior");
   if (behavior) {
     auto self_var = new_func_env->make_gpr(m_ts.make_typespec(*behavior));
+    self_var->mark_as_settable();
     IRegConstraint constr;
     constr.contrain_everywhere = true;
-    constr.desired_register = emitter::gRegInfo.get_process_reg();
+    constr.desired_register = emitter::reg_info(m_instr_set).get_process_reg();
     constr.ireg = self_var->ireg();
     self_var->set_rlet_constraint(constr.desired_register);
     new_func_env->constrain(constr);
@@ -643,10 +647,10 @@ Val* Compiler::compile_defmethod(const goos::Object& form, const goos::Object& _
     lambda_ts.add_arg(new_func_env->asm_func_return_type);
   } else if (result && !dynamic_cast<None*>(result) && result->type() != TypeSpec("none")) {
     RegVal* final_result;
-    emitter::Register ret_hw_reg = emitter::gRegInfo.get_gpr_ret_reg();
-    if (m_ts.lookup_type(result->type())->get_load_size() == 16) {
-      ret_hw_reg = emitter::gRegInfo.get_xmm_ret_reg();
-      final_result = result->to_xmm128(form, new_func_env.get());
+    emitter::Register ret_hw_reg = emitter::reg_info(m_instr_set).get_gpr_ret_reg();
+    if (m_ts.get_load_size_allow_partial_def(result->type()) == 16) {
+      ret_hw_reg = emitter::reg_info(m_instr_set).get_simd_ret_reg();
+      final_result = result->to_simd128(form, new_func_env.get());
       return_reg->change_class(RegClass::INT_128);
     } else {
       final_result = result->to_gpr(form, new_func_env.get());
@@ -656,7 +660,7 @@ Val* Compiler::compile_defmethod(const goos::Object& form, const goos::Object& _
 
     for (const auto& possible_type : func_block_env->return_types) {
       if (possible_type != TypeSpec("none") &&
-          m_ts.lookup_type(possible_type)->get_load_size() == 16) {
+          m_ts.get_load_size_allow_partial_def(possible_type) == 16) {
         return_reg->change_class(RegClass::INT_128);
         break;
       }
@@ -1331,7 +1335,8 @@ Val* Compiler::compile_new(const goos::Object& form, const goos::Object& _rest, 
   rest = &pair_cdr(*rest);
 
   if (allocation == "global" || allocation == "debug" || allocation == "process" ||
-      allocation == "process-level-heap" || allocation == "loading-level") {
+      allocation == "process-level-heap" || allocation == "loading-level" ||
+      allocation == "scratch") {
     // allocate on a named heap
     return compile_heap_new(form, allocation, type, rest, env);
   } else if (allocation == "static") {

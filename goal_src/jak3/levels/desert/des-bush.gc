@@ -535,7 +535,8 @@
         )
       )
     (task-manager-method-27 self)
-    (give *game-info* 'skill (the float (-> self info user-count)) (the-as handle #f))
+    ;; og:preserve-this pass handle to task-manager for money-per-level tracking
+    (give *game-info* 'skill (the float (-> self info user-count)) (process->handle self))
     (until (< (* 45 (-> self info user-count)) (- (current-time) (-> self state-time)))
       (suspend)
       )
@@ -1237,14 +1238,10 @@
     (spawn (-> self part) (-> self root trans))
     (init-with-vec! (-> self part-subsampler) (-> self root trans))
     (sound-play "magic-trail" :id (-> self sound-id-2))
-    (sound-play-by-name
-      (static-sound-name "flying-pixie")
-      (-> self sound-id)
-      1024
-      (the int (* 1524.0 (doppler-pitch-shift (-> self root trans) (-> self root transv))))
-      0
-      (sound-group)
-      #t
+    (sound-play
+      "flying-pixie"
+      :id (-> self sound-id)
+      :pitch (doppler-pitch-shift (-> self root trans) (-> self root transv))
       )
     )
   :code sleep-code
@@ -1374,7 +1371,8 @@
         )
       )
     (task-manager-method-27 self)
-    (give *game-info* 'skill (the float (-> self info user-count)) (the-as handle #f))
+    ;; og:preserve-this pass handle to task-manager for money-per-level tracking
+    (give *game-info* 'skill (the float (-> self info user-count)) (process->handle self))
     (until (< (* 45 (-> self info user-count)) (- (current-time) (-> self state-time)))
       (suspend)
       )
@@ -1595,7 +1593,8 @@
       )
     (task-manager-method-27 self)
     (set-time! (-> self state-time))
-    (give *game-info* 'skill (the float (-> self info user-count)) (the-as handle #f))
+    ;; og:preserve-this pass handle to task-manager for money-per-level tracking
+    (give *game-info* 'skill (the float (-> self info user-count)) (process->handle self))
     (set-action!
       *gui-control*
       (gui-action play)
@@ -2112,7 +2111,8 @@
         )
       )
     (task-manager-method-27 self)
-    (give *game-info* 'skill (the float (-> self info user-count)) (the-as handle #f))
+    ;; og:preserve-this pass handle to task-manager for money-per-level tracking
+    (give *game-info* 'skill (the float (-> self info user-count)) (process->handle self))
     (until (< (* 45 (-> self info user-count)) (- (current-time) (-> self state-time)))
       (suspend)
       )

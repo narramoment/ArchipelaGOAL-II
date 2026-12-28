@@ -1,0 +1,733 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+;; definition for symbol *car-type-names*, type (array string)
+(define *car-type-names* (new 'static 'boxed-array :type string
+                           "mongoose"
+                           "falcon"
+                           "wombat"
+                           "possum"
+                           "bobcat"
+                           "cougar"
+                           "wolf"
+                           "bear"
+                           "leopard"
+                           "panther"
+                           "tiger"
+                           "cheetah"
+                           "gila"
+                           "snake"
+                           "daxtermobile"
+                           )
+        )
+
+;; definition for function type-from-vehicle-type
+(defun type-from-vehicle-type ((arg0 vehicle-type))
+  (case arg0
+    (((vehicle-type mongoose))
+     v-mongoose
+     )
+    (((vehicle-type falcon))
+     v-falcon
+     )
+    (((vehicle-type wombat))
+     v-wombat
+     )
+    (((vehicle-type possum))
+     v-possum
+     )
+    (((vehicle-type bobcat))
+     v-bobcat
+     )
+    (((vehicle-type cougar))
+     v-cougar
+     )
+    (((vehicle-type wolf))
+     v-wolf
+     )
+    (((vehicle-type bear))
+     v-bear
+     )
+    (((vehicle-type leopard))
+     v-leopard
+     )
+    (((vehicle-type panther))
+     v-panther
+     )
+    (((vehicle-type tiger))
+     v-tiger
+     )
+    (((vehicle-type cheetah))
+     v-cheetah
+     )
+    (((vehicle-type gila))
+     v-gila
+     )
+    (((vehicle-type snake))
+     v-snake
+     )
+    (((vehicle-type daxtermobile))
+     v-daxtermobile
+     )
+    (((vehicle-type drone))
+     v-drone
+     )
+    (else
+      (the-as type #f)
+      )
+    )
+  )
+
+;; definition for function level-name-from-vehicle-type
+(defun level-name-from-vehicle-type ((arg0 vehicle-type))
+  (case arg0
+    (((vehicle-type mongoose))
+     'mongl
+     )
+    (((vehicle-type falcon))
+     'falcl
+     )
+    (((vehicle-type wombat))
+     'wombl
+     )
+    (((vehicle-type possum))
+     'possl
+     )
+    (((vehicle-type bobcat))
+     'bobcl
+     )
+    (((vehicle-type cougar))
+     'cougl
+     )
+    (((vehicle-type wolf))
+     'wolfl
+     )
+    (((vehicle-type bear))
+     'bearl
+     )
+    (((vehicle-type leopard))
+     'leopl
+     )
+    (((vehicle-type panther))
+     'pantl
+     )
+    (((vehicle-type tiger))
+     'tigel
+     )
+    (((vehicle-type cheetah))
+     'cheel
+     )
+    (((vehicle-type gila))
+     'gilal
+     )
+    (((vehicle-type snake))
+     'snakl
+     )
+    (((vehicle-type daxtermobile))
+     'daxtl
+     )
+    (((vehicle-type drone))
+     'drone
+     )
+    (else
+      #f
+      )
+    )
+  )
+
+;; definition for function car-type-from-vehicle-type
+;; WARN: Return type mismatch int vs car-type.
+(defun car-type-from-vehicle-type ((arg0 vehicle-type-u8))
+  (the-as car-type (if (< (the-as uint arg0) (the-as uint 15))
+                       (the-as car-type arg0)
+                       (car-type none)
+                       )
+          )
+  )
+
+;; definition for function vehicle-type-from-car-type
+;; WARN: Return type mismatch car-type vs vehicle-type.
+(defun vehicle-type-from-car-type ((arg0 car-type))
+  "does nothing, returns input"
+  (the-as vehicle-type arg0)
+  )
+
+;; definition for function car-type-from-level-name
+;; WARN: Return type mismatch int vs car-type.
+(defun car-type-from-level-name ((arg0 symbol))
+  (let ((v1-0 arg0))
+    (the-as car-type (cond
+                       ((= v1-0 'mongl)
+                        (car-type mongoose)
+                        )
+                       ((= v1-0 'falcl)
+                        (car-type falcon)
+                        )
+                       ((= v1-0 'wombl)
+                        (car-type wombat)
+                        )
+                       ((= v1-0 'possl)
+                        (car-type possum)
+                        )
+                       ((= v1-0 'bobcl)
+                        (car-type bobcat)
+                        )
+                       ((= v1-0 'cougl)
+                        (car-type cougar)
+                        )
+                       ((= v1-0 'wolfl)
+                        (car-type wolf)
+                        )
+                       ((= v1-0 'bearl)
+                        (car-type bear)
+                        )
+                       ((= v1-0 'leopl)
+                        (car-type leopard)
+                        )
+                       ((= v1-0 'pantl)
+                        (car-type panther)
+                        )
+                       ((= v1-0 'tigel)
+                        (car-type tiger)
+                        )
+                       ((= v1-0 'cheel)
+                        (car-type cheetah)
+                        )
+                       ((= v1-0 'gilal)
+                        (car-type gila)
+                        )
+                       ((= v1-0 'snakl)
+                        (car-type snake)
+                        )
+                       ((= v1-0 'daxtl)
+                        (car-type daxtermobile)
+                        )
+                       (else
+                         (car-type none)
+                         )
+                       )
+            )
+    )
+  )
+
+;; definition for function vehicle-type-from-level-name
+;; WARN: Return type mismatch car-type vs vehicle-type.
+(defun vehicle-type-from-level-name ((arg0 symbol))
+  (the-as vehicle-type (car-type-from-level-name arg0))
+  )
+
+;; definition for function vehicle-type-from-name
+;; WARN: Return type mismatch int vs vehicle-type.
+(defun vehicle-type-from-name ((arg0 string))
+  (the-as vehicle-type (cond
+                         ((string= arg0 "mongoose")
+                          (vehicle-type mongoose)
+                          )
+                         ((string= arg0 "falcon")
+                          (vehicle-type falcon)
+                          )
+                         ((string= arg0 "wombat")
+                          (vehicle-type wombat)
+                          )
+                         ((string= arg0 "possum")
+                          (vehicle-type possum)
+                          )
+                         ((string= arg0 "bobcat")
+                          (vehicle-type bobcat)
+                          )
+                         ((string= arg0 "cougar")
+                          (vehicle-type cougar)
+                          )
+                         ((string= arg0 "wolf")
+                          (vehicle-type wolf)
+                          )
+                         ((string= arg0 "bear")
+                          (vehicle-type bear)
+                          )
+                         ((string= arg0 "leopard")
+                          (vehicle-type leopard)
+                          )
+                         ((string= arg0 "panther")
+                          (vehicle-type panther)
+                          )
+                         ((string= arg0 "tiger")
+                          (vehicle-type tiger)
+                          )
+                         ((string= arg0 "cheetah")
+                          (vehicle-type cheetah)
+                          )
+                         ((string= arg0 "gila")
+                          (vehicle-type gila)
+                          )
+                         ((string= arg0 "snake")
+                          (vehicle-type snake)
+                          )
+                         ((string= arg0 "daxtermobile")
+                          (vehicle-type daxtermobile)
+                          )
+                         (else
+                           (the-as vehicle-type #f)
+                           )
+                         )
+          )
+  )
+
+;; definition for symbol *car-part-names*, type (array string)
+(define *car-part-names* (new 'static 'boxed-array :type string
+                           "lf-fender"
+                           "rf-fender"
+                           "lr-fender"
+                           "rr-fender"
+                           "l-door"
+                           "r-door"
+                           "f-bumper"
+                           "r-bumper"
+                           "hood"
+                           "trunk"
+                           "roof"
+                           "wheel"
+                           "antenna"
+                           "helmet"
+                           )
+        )
+
+;; definition of type car-layer-textures
+(deftype car-layer-textures (structure)
+  ((data        texture  6)
+   (dest        texture  :overlay-at (-> data 0))
+   (base        texture  :overlay-at (-> data 1))
+   (stripe      texture  :overlay-at (-> data 2))
+   (detail      texture  :overlay-at (-> data 3))
+   (damage      texture  :overlay-at (-> data 4))
+   (wheel-dest  texture  :overlay-at (-> data 0))
+   (wheel-base  texture  :overlay-at (-> data 1))
+   (wheel-blur  texture  :overlay-at (-> data 2))
+   (tread-dest  texture  :overlay-at (-> data 3))
+   (tread-base  texture  :overlay-at (-> data 4))
+   (tread-blur  texture  :overlay-at (-> data 5))
+   )
+  :pack-me
+  )
+
+;; definition for method 3 of type car-layer-textures
+(defmethod inspect ((this car-layer-textures))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-layer-textures)
+  (format #t "~1Tdata[6] @ #x~X~%" (-> this data))
+  (format #t "~1Tdest: ~A~%" (-> this dest))
+  (format #t "~1Tbase: ~A~%" (-> this base))
+  (format #t "~1Tstripe: ~A~%" (-> this stripe))
+  (format #t "~1Tdetail: ~A~%" (-> this detail))
+  (format #t "~1Tdamage: ~A~%" (-> this damage))
+  (format #t "~1Twheel-dest: ~A~%" (-> this dest))
+  (format #t "~1Twheel-base: ~A~%" (-> this base))
+  (format #t "~1Twheel-blur: ~A~%" (-> this stripe))
+  (format #t "~1Ttread-dest: ~A~%" (-> this detail))
+  (format #t "~1Ttread-base: ~A~%" (-> this damage))
+  (format #t "~1Ttread-blur: ~A~%" (-> this tread-blur))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-textures
+(deftype car-textures (structure)
+  ((data  car-layer-textures  14 :inline)
+   )
+  )
+
+;; definition for method 3 of type car-textures
+(defmethod inspect ((this car-textures))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-textures)
+  (format #t "~1Tdata[14] @ #x~X~%" (-> this data))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-rgb-color
+(deftype car-rgb-color (vector4w)
+  ((red    int32  :overlay-at (-> data 0))
+   (green  int32  :overlay-at (-> data 1))
+   (blue   int32  :overlay-at (-> data 2))
+   (alpha  int32  :overlay-at (-> data 3))
+   )
+  (:methods
+    (from-hsv! (_type_ car-hsv-color) none)
+    (to-rgba (_type_) rgba)
+    (from-rgba! (_type_ rgba) none)
+    )
+  )
+
+;; definition for method 3 of type car-rgb-color
+;; INFO: Used lq/sq
+(defmethod inspect ((this car-rgb-color))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-rgb-color)
+  (format #t "~1Tdata[4] @ #x~X~%" (&-> this x))
+  (format #t "~1Tx: ~D~%" (-> this x))
+  (format #t "~1Ty: ~D~%" (-> this y))
+  (format #t "~1Tz: ~D~%" (-> this z))
+  (format #t "~1Tw: ~D~%" (-> this w))
+  (format #t "~1Tdword[2] @ #x~X~%" (&-> this x))
+  (format #t "~1Tquad: ~D~%" (-> this quad))
+  (format #t "~1Tred: ~D~%" (-> this x))
+  (format #t "~1Tgreen: ~D~%" (-> this y))
+  (format #t "~1Tblue: ~D~%" (-> this z))
+  (format #t "~1Talpha: ~D~%" (-> this w))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-hsv-color
+(deftype car-hsv-color (vector)
+  ((hue         float  :overlay-at (-> data 0))
+   (saturation  float  :overlay-at (-> data 1))
+   (value       float  :overlay-at (-> data 2))
+   )
+  (:methods
+    (from-rgb! (_type_ car-rgb-color) float)
+    )
+  )
+
+;; definition for method 3 of type car-hsv-color
+;; INFO: Used lq/sq
+(defmethod inspect ((this car-hsv-color))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-hsv-color)
+  (format #t "~1Tdata[4] @ #x~X~%" (&-> this x))
+  (format #t "~1Tx: ~f~%" (-> this x))
+  (format #t "~1Ty: ~f~%" (-> this y))
+  (format #t "~1Tz: ~f~%" (-> this z))
+  (format #t "~1Tw: ~f~%" (-> this w))
+  (format #t "~1Tquad: ~D~%" (-> this quad))
+  (format #t "~1Thue: ~f~%" (-> this x))
+  (format #t "~1Tsaturation: ~f~%" (-> this y))
+  (format #t "~1Tvalue: ~f~%" (-> this z))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-part-info
+(deftype car-part-info (structure)
+  ((short-name-id  text-id)
+   (name-id        text-id)
+   (task           game-task-node)
+   (flags          uint8)
+   (medal          uint8)
+   (part-id        uint8)
+   (pad            uint8)
+   )
+  )
+
+;; definition for method 3 of type car-part-info
+(defmethod inspect ((this car-part-info))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-part-info)
+  (format #t "~1Tshort-name-id: ~D~%" (-> this short-name-id))
+  (format #t "~1Tname-id: ~D~%" (-> this name-id))
+  (format #t "~1Ttask: ~D~%" (-> this task))
+  (format #t "~1Tflags: ~D~%" (-> this flags))
+  (format #t "~1Tmedal: ~D~%" (-> this medal))
+  (format #t "~1Tpart-id: ~D~%" (-> this part-id))
+  (format #t "~1Tpad: ~D~%" (-> this pad))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type tuning-info
+(deftype tuning-info (uint32)
+  ((engine  uint8 :offset   0 :size   8)
+   (gearbox uint8 :offset   8 :size   8)
+   (armor   uint8 :offset  16 :size   8)
+   (turbo   uint8 :offset  24 :size   8)
+   )
+  )
+
+;; definition of type upgrade-info
+(deftype upgrade-info (structure)
+  ((cost            float)
+   (base            uint8)
+   (max             uint8)
+   (rookie          uint8)
+   (pro             uint8)
+   (cost-increment  float)
+   )
+  )
+
+;; definition for method 3 of type upgrade-info
+(defmethod inspect ((this upgrade-info))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'upgrade-info)
+  (format #t "~1Tcost: ~f~%" (-> this cost))
+  (format #t "~1Tbase: ~D~%" (-> this base))
+  (format #t "~1Tmax: ~D~%" (-> this max))
+  (format #t "~1Trookie: ~D~%" (-> this rookie))
+  (format #t "~1Tpro: ~D~%" (-> this pro))
+  (format #t "~1Tcost-increment: ~f~%" (-> this cost-increment))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type upgrade-info-array
+(deftype upgrade-info-array (structure)
+  ((data  upgrade-info  4 :inline)
+   )
+  )
+
+;; definition for method 3 of type upgrade-info-array
+(defmethod inspect ((this upgrade-info-array))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'upgrade-info-array)
+  (format #t "~1Tdata[4] @ #x~X~%" (-> this data))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-upgrade-info-array
+(deftype car-upgrade-info-array (structure)
+  ((data  upgrade-info-array  15 :inline)
+   )
+  )
+
+;; definition for method 3 of type car-upgrade-info-array
+(defmethod inspect ((this car-upgrade-info-array))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-upgrade-info-array)
+  (format #t "~1Tdata[15] @ #x~X~%" (-> this data))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-info
+(deftype car-info (structure)
+  ((base-color     car-rgb-color  :inline)
+   (stripe-color   car-rgb-color  :inline)
+   (car-type       car-type)
+   (current-parts  int8           11)
+   (tuning         tuning-info)
+   (flags          car-info-flag)
+   )
+  )
+
+;; definition for method 3 of type car-info
+(defmethod inspect ((this car-info))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-info)
+  (format #t "~1Tbase-color: #<car-rgb-color @ #x~X>~%" (-> this base-color))
+  (format #t "~1Tstripe-color: #<car-rgb-color @ #x~X>~%" (-> this stripe-color))
+  (format #t "~1Tcar-type: ~D~%" (-> this car-type))
+  (format #t "~1Tcurrent-parts[11] @ #x~X~%" (-> this current-parts))
+  (format #t "~1Ttuning: ~D~%" (-> this tuning))
+  (format #t "~1Tflags: ~D~%" (-> this flags))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-info-save
+(deftype car-info-save (structure)
+  ((car-type      car-type)
+   (base-color    rgba)
+   (stripe-color  rgba)
+   (parts         int8  11)
+   (tuning        tuning-info)
+   (flags         car-info-flag)
+   )
+  )
+
+;; definition for method 3 of type car-info-save
+(defmethod inspect ((this car-info-save))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-info-save)
+  (format #t "~1Tcar-type: ~D~%" (-> this car-type))
+  (format #t "~1Tbase-color: ~D~%" (-> this base-color))
+  (format #t "~1Tstripe-color: ~D~%" (-> this stripe-color))
+  (format #t "~1Tparts[11] @ #x~X~%" (-> this parts))
+  (format #t "~1Ttuning: ~D~%" (-> this tuning))
+  (format #t "~1Tflags: ~D~%" (-> this flags))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-info-full
+(deftype car-info-full (car-info)
+  ((level               level)
+   (wheel-blur          float)
+   (tread-texture       texture)
+   (textures            car-textures)
+   (first-tbp           uint32)
+   (last-tbp            uint32)
+   (damage              int8         14)
+   (damage-u8           uint8        14 :overlay-at (-> damage 0))
+   (lights              vu-lights    :inline)
+   (shield-vu-lights    vu-lights    :inline)
+   (shield-light-group  light-group  :inline)
+   )
+  (:methods
+    (set-base-color-hsv! (_type_ car-hsv-color) none)
+    (set-stripe-color-hsv! (_type_ car-hsv-color) none)
+    (get-base-color-hsv (_type_ car-hsv-color) none)
+    (get-stripe-color-hsv (_type_ car-hsv-color) none)
+    (clear-damage! (_type_) none)
+    (set-part-damaged! (_type_ car-texture-part) none)
+    (lookup-textures! (_type_) none)
+    (draw-textures (_type_ bucket-id) none)
+    (update-shield-lights (_type_) none)
+    (set-shield-light-color! (_type_ vector) none)
+    (add-shield-hit-light (_type_ vector vector) none)
+    (draw-body-layer (_type_ dma-buffer texture car-texture-layer int int) none)
+    (draw-wheel-layer (_type_ dma-buffer texture car-texture-layer int int) none)
+    )
+  )
+
+;; definition for method 3 of type car-info-full
+(defmethod inspect ((this car-info-full))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-info-full)
+  (format #t "~1Tbase-color: #<car-rgb-color @ #x~X>~%" (-> this base-color))
+  (format #t "~1Tstripe-color: #<car-rgb-color @ #x~X>~%" (-> this stripe-color))
+  (format #t "~1Tcar-type: ~D~%" (-> this car-type))
+  (format #t "~1Tcurrent-parts[11] @ #x~X~%" (-> this current-parts))
+  (format #t "~1Ttuning: ~D~%" (-> this tuning))
+  (format #t "~1Tflags: ~D~%" (-> this flags))
+  (format #t "~1Tlevel: ~A~%" (-> this level))
+  (format #t "~1Twheel-blur: ~f~%" (-> this wheel-blur))
+  (format #t "~1Ttread-texture: ~A~%" (-> this tread-texture))
+  (format #t "~1Ttextures: #<car-textures @ #x~X>~%" (-> this textures))
+  (format #t "~1Tfirst-tbp: ~D~%" (-> this first-tbp))
+  (format #t "~1Tlast-tbp: ~D~%" (-> this last-tbp))
+  (format #t "~1Tdamage[14] @ #x~X~%" (-> this damage))
+  (format #t "~1Tlights: #<vu-lights @ #x~X>~%" (-> this lights))
+  (format #t "~1Tshield-vu-lights: #<vu-lights @ #x~X>~%" (-> this shield-vu-lights))
+  (format #t "~1Tshield-light-group: #<light-group @ #x~X>~%" (-> this shield-light-group))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-info-array
+(deftype car-info-array (structure)
+  ((data  car-info  15 :inline)
+   )
+  )
+
+;; definition for method 3 of type car-info-array
+(defmethod inspect ((this car-info-array))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this 'car-info-array)
+  (format #t "~1Tdata[15] @ #x~X~%" (-> this data))
+  (label cfg-4)
+  this
+  )
+
+;; definition of type car-level-array
+(deftype car-level-array (basic)
+  ((data      car-info-full  6 :inline)
+   (textures  car-textures   6 :inline)
+   )
+  (:methods
+    (init! (_type_) none)
+    )
+  )
+
+;; definition for method 3 of type car-level-array
+(defmethod inspect ((this car-level-array))
+  (when (not this)
+    (set! this this)
+    (goto cfg-4)
+    )
+  (format #t "[~8x] ~A~%" this (-> this type))
+  (format #t "~1Tdata[6] @ #x~X~%" (-> this data))
+  (format #t "~1Ttextures[6] @ #x~X~%" (-> this textures))
+  (label cfg-4)
+  this
+  )
+
+;; definition for symbol *car-part-translate-array*, type (array uint8)
+(define *car-part-translate-array*
+  (new 'static 'boxed-array :type uint8 #x0 #x0 #x1 #x1 #x2 #x2 #x3 #x4 #x5 #x6 #x7 #x8 #x9 #xa)
+  )
+
+;; definition for symbol *car-part-translate-names*, type (array string)
+(define *car-part-translate-names* (new 'static 'boxed-array :type string
+                                     "f-fender"
+                                     "r-fender"
+                                     "door"
+                                     "f-bumper"
+                                     "r-bumper"
+                                     "hood"
+                                     "trunk"
+                                     "roof"
+                                     "wheel"
+                                     "antenna"
+                                     "helmet"
+                                     )
+        )
+
+;; definition for symbol *car-look-names*, type (array string)
+(define *car-look-names* (new 'static 'boxed-array :type string
+                           "none"
+                           "a"
+                           "b"
+                           "c"
+                           "d"
+                           "e"
+                           "f"
+                           "g"
+                           "h"
+                           "i"
+                           "j"
+                           "k"
+                           "l"
+                           "m"
+                           "n"
+                           "o"
+                           "p"
+                           "q"
+                           "r"
+                           "s"
+                           "t"
+                           "u"
+                           "v"
+                           )
+        )
+
+;; definition for symbol *car-layer-names*, type (array string)
+(define *car-layer-names* (new 'static 'boxed-array :type string "dest" "base" "stripe" "detail" "damage"))
+
+;; definition for symbol *car-string-name*, type string
+(define *car-string-name* (new 'global 'string 40 (the-as string #f)))

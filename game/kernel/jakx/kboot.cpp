@@ -110,7 +110,7 @@ s32 goal_main(int argc, const char* const* argv) {
 
 void KernelDispatch(u32 dispatcher_func) {
   // place our stack at the end of EE memory
-  u64 goal_stack = u64(g_ee_main_mem) + EE_MAIN_MEM_SIZE - 8;
+  u64 goal_stack = u64(g_ee_main_mem) + EE_MAIN_MEM_SIZE - GOAL_STACK_TOP_OFFSET;
 
   // try to get a message from the listener, and process it if needed
   Ptr<char> new_message = WaitForMessageAndAck();
@@ -174,13 +174,12 @@ void KernelShutdown(u32 reason) {
 }
 
 int KernelCheckAndDispatch() {
-  // TODO - jak x
-  /*while (MasterExit == RuntimeExitStatus::RUNNING && !POWERING_OFF_W) {
+  while (MasterExit == RuntimeExitStatus::RUNNING && !POWERING_OFF_W) {
     KernelDispatch(kernel_dispatcher->value());
   }
   if (POWERING_OFF_W) {
     KernelShutdown(3);
-  }*/
+  }
   return (u32)MasterExit;
 }
 

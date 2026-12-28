@@ -5,5 +5,678 @@
 ;; name in dgo: scert-3-h
 ;; dgos: ENGINE, GAME
 
+;; +++net-error
+(defenum net-error
+  :type int32
+  (net-error-none 0)
+  (net-error-not-connected 1)
+  (net-error-connection-lost 2)
+  (net-error-connection-failed 3)
+  (net-error-client-rejected 4)
+  (net-error-disconnect-failed 5)
+  (net-error-new-client 6)
+  (net-error-bad-session-master 7)
+  (net-error-bad-index 8)
+  (net-error-bad-data-stream-channel 9)
+  (net-error-bad-pointer 10)
+  (net-error-object-not-shared 11)
+  (net-error-bad-packet-received 12)
+  (net-error-send-failed 13)
+  (net-error-timed-out 14)
+  (net-error-bad-connection-index 15)
+  (net-error-bad-mode 16)
+  (net-error-dme-not-initialized 17)
+  (net-error-init-failed 18)
+  (net-error-no-free-object 19)
+  (net-error-open-data-stream-failed 20)
+  (net-error-client-not-valid 21)
+  (net-error-memory 22)
+  (net-error-invalid-arg 23)
+  (net-error-msg-error 24)
+  (net-error-too-many-pending-events 25)
+  (net-error-udpnot-enabled 26)
+  (net-error-update 27)
+  (net-error-game-is-full 28)
+  (net-error-host-game-failed 29)
+  (net-error-unknown 30)
+  (net-error-msg-too-large 31)
+  (net-error-security 32)
+  (net-error-not-implemented 33)
+  (net-error-bad-server-version 34)
+  (net-error-comm-error 35)
+  (net-error-buffer-error 36)
+  (net-error-udperror 37)
+  (net-error-set-defaults-not-called 38)
+  (net-error-sizeof-param-mismatch 39)
+  (net-error-deprecated 40)
+  (net-error-stream-media 41)
+  (net-error-stream-media-comm 42)
+  (net-error-mutex 43)
+  (net-error-server-error 44)
+  (net-error-hostname-error 45)
+  (net-error-lookup-error 46)
+  (net-error-timebase-error 47)
+  (net-error-token-not-enabled 48)
+  (net-error-token-error 49)
+  (net-error-bad-port 50)
+  (net-error-bad-connectivity-type 51)
+  (extra-net-error-code #xffffff)
+  )
+;; ---net-error
+
+
+;; +++net-disconnect-reason
+(defenum net-disconnect-reason
+  :type int32
+  (extra-net-disconnect-reason -1)
+  (net-disconnect-none 0)
+  (net-disconnect-normal 1)
+  (net-disconnect-connect-fail 2)
+  (net-disconnect-stream-media-fail 3)
+  (net-disconnect-update-fail 4)
+  (net-disconnect-inactivity 5)
+  (net-disconnect-shutdown 6)
+  (net-disconnect-message-length-mismatch 7)
+  (net-disconnect-app-defined-start 128)
+  (max-disconnect-reason 255)
+  )
+;; ---net-disconnect-reason
+
+;; +++net-character-encoding-type
+(defenum net-character-encoding-type
+  :type int32
+  (net-character-encoding-none 0)
+  (net-character-encoding-iso8859-1 1)
+  (net-character-encoding-utf-8 2)
+  (extra-net-character-encoding-type #xffffff)
+  )
+;; ---net-character-encoding-type
+
+;; +++net-language-type
+(defenum net-language-type
+  :type int32
+  (net-language-none 0)
+  (net-language-usenglish 1)
+  (net-language-ukenglish 2)
+  (net-language-japanese 3)
+  (net-language-korean 4)
+  (net-language-italian 5)
+  (net-language-spanish 6)
+  (net-language-german 7)
+  (net-language-french 8)
+  (net-language-dutch 9)
+  (net-language-portuguese 10)
+  (net-language-chinese 11)
+  (net-language-taiwanese 12)
+  (net-language-finnish 13)
+  (net-language-norwegian 14)
+  (extra-net-language-type #xffffff)
+  )
+;; ---net-language-type
+
+;; +++net-connect-status
+(defenum net-connect-status
+  :type int32
+  (connect-status-closed 0)
+  (connect-status-disconnected 0)
+  (connect-status-open 1)
+  (connect-status-pending 2)
+  (connect-status-failed 3)
+  (connect-status-need-disconnect 4)
+  (connect-status-disconnecting 5)
+  (extra-connect-staus #xffffff)
+  )
+;; ---net-connect-status
+
+;; +++net-connect-failure-reason
+(defenum net-connect-failure-reason
+  :type int32
+  (connect-failure-reason-none 0)
+  (connect-failure-reason-error 1)
+  (connect-failure-reason-client-ver 2)
+  (connect-failure-reason-server-ver 3)
+  (connect-failure-reason-full 4)
+  (connect-failure-reason-world-id 5)
+  (connect-failure-reason-auth 6)
+  (connect-failure-reason-encryption 7)
+  (connect-failure-reason-access-key 8)
+  (connect-failure-reason-aux-udpfailure 9)
+  (extra-connect-failure-reason #xffffff)
+  )
+;; ---net-connect-failure-reason
+
+;; +++net-client-status
+(defenum net-client-status
+  :type int32
+  (client-status-none 0)
+  (client-status-not-connected 1)
+  (client-status-connected 2)
+  (client-status-joining 3)
+  (client-status-joined 4)
+  (client-status-joined-session-master 5)
+  (extra-net-client-status #xffffff)
+  )
+;; ---net-client-status
+
+;; +++net-system-status
+(defenum net-system-status
+  :type int32
+  (extra-net-system-status -1)
+  (net-system-token-ready 1)
+  )
+;; ---net-system-status
+
+;; +++net-stream-media-audio-type
+(defenum net-stream-media-audio-type
+  :type int32
+  (net-stream-media-audio-type-raw 0)
+  (net-stream-media-audio-type-custom 1)
+  (net-stream-media-audio-type-gsm 2)
+  (net-stream-media-audio-type-lpc 3)
+  (net-stream-media-audio-type-lpc10 4)
+  (extra-net-stream-media-audio-type #xffffff)
+  )
+;; ---net-stream-media-audio-type
+
+;; +++net-stream-media-grid-type
+(defenum net-stream-media-grid-type
+  :type int32
+  (net-stream-media-grid-type-relay 0)
+  (net-stream-media-grid-type-direct 1)
+  (extra-net-stream-media-grid-type #xffffff)
+  )
+;; ---net-stream-media-grid-type
+
+;; +++net-address-type
+(defenum net-address-type
+  :type int32
+  (extra-net-address-type -1)
+  (net-address-none 0)
+  (net-address-type-external 1)
+  (net-address-type-internal 2)
+  (net-address-type-natservice 3)
+  (net-address-type-binary-external 4)
+  (net-address-type-binary-internal 5)
+  (net-address-type-binary-external-vport 6)
+  (net-address-type-binary-internal-vport 7)
+  (net-address-type-binary-natservices 8)
+  )
+;; ---net-address-type
+
+;; +++net-connection-type
+(defenum net-connection-type
+  :type int32
+  (net-connection-none 0)
+  (net-connection-type-client-server-tcp 1)
+  (net-connection-type-peer-to-peer-udp 2)
+  (net-connection-type-client-server-tcpaux-udp 3)
+  (net-connection-type-client-listener-tcp 4)
+  (extra-net-connection-type #xffffff)
+  )
+;; ---net-connection-type
+
 ;; DECOMP BEGINS
 
+(deftype net-localization-params (structure)
+  ((character-encoding-type  net-character-encoding-type)
+   (language-type            net-language-type)
+   )
+  :pack-me
+  )
+
+
+(deftype net-memory-callback-params (structure)
+  ((pf-malloc-callback   basic)
+   (pf-realloc-callback  basic)
+   (pf-free-callback     basic)
+   )
+  )
+
+
+(deftype net-dme-version (structure)
+  ((n-version   uint32)
+   (sz-version  int8  16)
+   )
+  :pack-me
+  )
+
+
+(deftype net-type-system-message-data (structure)
+  ((connection-handle  pointer)
+   (severity           uint8)
+   (e-encoding-type    net-character-encoding-type)
+   (e-language-type    net-language-type)
+   (b-end-of-message   uint8)
+   (n-message-length   uint16)
+   (p-message          uint32)
+   (p-user-data        pointer)
+   )
+  )
+
+
+(deftype net-update-error (structure)
+  ((connection-handle  pointer)
+   (net-error          net-error)
+   )
+  :pack-me
+  )
+
+
+(deftype net-update-conn-errors (structure)
+  ((sizeof-net-update-errors  uint32)
+   (a-errors                  net-update-error  4 :inline)
+   (udperror                  net-error)
+   )
+  )
+
+
+(deftype net-data (structure)
+  ((n-size  int32)
+   (p-data  pointer)
+   )
+  :pack-me
+  )
+
+
+(deftype net-initialize-out-params (structure)
+  ((b-is-set    int32)
+   (error-code  net-error)
+   (sz-version  int8  16)
+   )
+  )
+
+
+(deftype net-connect-out-params (structure)
+  ((b-is-set           int32)
+   (error-code         net-error)
+   (connection-handle  pointer)
+   )
+  :pack-me
+  )
+
+
+(deftype net-host-peer-to-peer-out-params (structure)
+  ((b-is-set           int32)
+   (error-code         net-error)
+   (connection-handle  pointer)
+   )
+  )
+
+
+(deftype net-resolve-addr-out-params (structure)
+  ((b-is-set    int32)
+   (error-code  net-error)
+   )
+  )
+
+
+(deftype net-incoming-client-out-params (structure)
+  ((b-is-set    int32)
+   (error-code  net-error)
+   )
+  )
+
+
+(deftype net-client-metric (structure)
+  ((average-rate      float)
+   (max-average-rate  float)
+   )
+  :pack-me
+  )
+
+
+(deftype net-bandwidth-info (structure)
+  ((sends       net-client-metric  :inline)
+   (send-bytes  net-client-metric  :inline)
+   (recvs       net-client-metric  :inline)
+   (recv-bytes  net-client-metric  :inline)
+   )
+  )
+
+
+(deftype net-connection-status (structure)
+  ((my-connect-status         net-connect-status)
+   (n-valid-client-count      int32)
+   (n-connected-client-count  int32)
+   )
+  )
+
+
+(deftype sz-ipaddress (structure)
+  ((data  uint8  16)
+   )
+  )
+
+
+(deftype net-type-lookup-response (structure)
+  ((asz-ipaddresses  sz-ipaddress  16 :inline)
+   (n-ipaddresses    uint32)
+   (error-code       net-error)
+   )
+  )
+
+
+(deftype net-type-lookup-params (structure)
+  ((sz-host-name        uint8  256)
+   (sz-server-ip        uint8  16)
+   (pf-lookup-response  basic)
+   )
+  )
+
+
+(deftype rsa-key (structure)
+  ((key  uint32  16)
+   )
+  :pack-me
+  )
+
+
+(deftype rsa-keypair (structure)
+  ((public-key   rsa-key  :inline)
+   (private-key  rsa-key  :inline)
+   )
+  )
+
+
+(deftype net-type-connect-callback-data (structure)
+  ((connection-handle  basic)
+   (connect-status     net-connect-status)
+   (failure-reason     net-connect-failure-reason)
+   (error-code         net-error)
+   (p-user-data        basic)
+   )
+  )
+
+
+(deftype net-type-client-connect-callback-data (structure)
+  ((connection-handle  pointer)
+   (client-index       int32)
+   (client-ip-string   uint32)
+   (client-status      net-client-status)
+   (user-specified     int32)
+   (p-user-data        pointer)
+   )
+  )
+
+
+(deftype net-peer-to-peer-host-change-data (structure)
+  ((connection-handle  pointer)
+   (host-client-index  int32)
+   (p-user-data        pointer)
+   )
+  )
+
+
+(deftype net-token-ownership-notify-data (structure)
+  ((connection-handle   basic)
+   (token-id            int32)
+   (owner-client-index  int32)
+   (error-code          net-error)
+   (p-user-data         basic)
+   )
+  )
+
+
+(deftype net-token-params (structure)
+  ((pf-token-ownership-notify-callback      basic)
+   (p-token-ownership-notify-callback-data  basic)
+   (b-use-token                             int32)
+   )
+  :pack-me
+  )
+
+
+(deftype net-system-status-data (structure)
+  ((connection-handle  basic)
+   (status             net-system-status)
+   (error-code         net-error)
+   (p-user-data        basic)
+   )
+  )
+
+
+(deftype net-stream-media-audio-record-data (structure)
+  ((audio-type       net-stream-media-audio-type)
+   (p-buffer         uint32)
+   (buf-size         uint32)
+   (bytes-stored     uint32)
+   (transport-flags  int8)
+   (p-user-data      basic)
+   )
+  )
+
+
+(deftype net-stream-media-audio-play-data (structure)
+  ((audio-type    net-stream-media-audio-type)
+   (client-index  int32)
+   (p-buffer      uint32)
+   (buf-size      uint32)
+   (bytes-read    uint32)
+   (p-user-data   basic)
+   )
+  )
+
+
+(deftype net-audio-data-characteristics (structure)
+  ((n-channels-in          int32)
+   (n-bits-per-sample-in   int32)
+   (n-sample-rate-in       int32)
+   (n-channels-out         int32)
+   (n-bits-per-sample-out  int32)
+   (n-sample-rate-out      int32)
+   )
+  :pack-me
+  )
+
+
+(deftype net-color-array (structure)
+  ((cb-size    int32)
+   (line-size  int32)
+   (xsize      int32)
+   (ysize      int32)
+   (data       uint8  16)
+   )
+  )
+
+
+(deftype net-stream-media-video-record-data (structure)
+  ((p-y            net-color-array)
+   (p-cr           net-color-array)
+   (p-cb           net-color-array)
+   (b-data-stored  int32)
+   (p-user-data    basic)
+   )
+  )
+
+
+(deftype net-rgbarray (structure)
+  ((cb-size    int32)
+   (line-size  int32)
+   (xsize      int32)
+   (ysize      int32)
+   (data       uint32  16)
+   )
+  )
+
+
+(deftype net-stream-media-video-play-data (structure)
+  ((client-index      int32)
+   (p-rgbarray        net-rgbarray)
+   (b-data-processed  int32)
+   (p-user-data       basic)
+   )
+  )
+
+
+(deftype net-video-data-characteristics (structure)
+  ((xsize  int32)
+   (ysize  int32)
+   )
+  :pack-me
+  )
+
+
+(deftype net-stream-media-custom-video-record-data (structure)
+  ((p-buffer         uint32)
+   (n-buffer-size    uint32)
+   (n-bytes-stored   uint32)
+   (transport-flags  int8)
+   (p-user-data      basic)
+   )
+  )
+
+
+(deftype net-stream-media-custom-video-play-data (structure)
+  ((client-index       int32)
+   (p-buffer           uint32)
+   (n-bytes-available  uint32)
+   (n-bytes-processed  uint32)
+   (p-user-data        basic)
+   )
+  )
+
+
+(deftype net-stream-media-params (structure)
+  ((b-default-set                        int32)
+   (b-use-stream-media                   int32)
+   (num-channels                         uint32)
+   (max-incoming-audio-streams           uint32)
+   (record-no-data-timeout               uint32)
+   (send-buffer-size                     uint32)
+   (recv-buffer-size                     uint32)
+   (grid-type                            net-stream-media-grid-type)
+   (audio-data-characteristics           net-audio-data-characteristics  :inline)
+   (pf-audio-record-callback             basic)
+   (p-audio-record-callback-data         basic)
+   (pf-audio-play-callback               basic)
+   (p-audio-play-callback-data           basic)
+   (video-data-characteristics           net-video-data-characteristics  :inline)
+   (pf-video-record-callback             basic)
+   (p-video-record-callback-data         basic)
+   (pf-video-play-callback               basic)
+   (p-video-play-callback-data           basic)
+   (pf-custom-video-record-callback      basic)
+   (p-custom-video-record-callback-data  basic)
+   (pf-custom-video-play-callback        basic)
+   (p-custom-video-play-callback-data    basic)
+   )
+  :pack-me
+  )
+
+
+(deftype net-address (structure)
+  ((address-type  net-address-type)
+   (address       int8  16)
+   (port          uint32)
+   )
+  :pack-me
+  )
+
+
+(deftype net-address-list (structure)
+  ((a-address-list  net-address  2 :inline)
+   )
+  :pack-me
+  )
+
+
+(deftype net-connection-info (structure)
+  ((e-type         net-connection-type)
+   (address-list   net-address-list  :inline)
+   (world-id       int32)
+   (server-key     rsa-key           :inline)
+   (a-session-key  uint8             17)
+   (a-access-key   uint8             17)
+   )
+  :pack-me
+  )
+
+
+(deftype net-connect-in-params (structure)
+  ((b-default-set                             int32)
+   (max-clients                               int32)
+   (connection-info                           net-connection-info      :inline)
+   (pf-local-connect-callback                 pointer)
+   (p-local-connect-callback-data             pointer)
+   (pf-local-disconnect-callback              pointer)
+   (p-local-disconnect-callback-data          pointer)
+   (pf-remote-client-connect-callback         pointer)
+   (p-remote-client-connect-callback-data     pointer)
+   (pf-remote-client-disconnect-callback      pointer)
+   (p-remote-client-disconnect-callback-data  pointer)
+   (pf-peer-to-peer-host-change-callback      pointer)
+   (p-host-change-callback-data               pointer)
+   (pf-system-status-callback                 pointer)
+   (p-system-status-callback-data             pointer)
+   (stream-media-params                       net-stream-media-params  :inline)
+   (user-specified                            int32)
+   (aux-udpbind-port                          int32)
+   (token-params                              net-token-params         :inline)
+   (b-use-time-base                           int32)
+   (send-buffer-size                          uint32)
+   (recv-buffer-size                          uint32)
+   )
+  )
+
+
+(deftype net-bit-mask (structure)
+  ((bitmask  uint32  8)
+   (base-id  int32)
+   (max-id   int32)
+   )
+  :pack-me
+  )
+
+
+(deftype net-client-list (structure)
+  ((target-client  int32)
+   (client-mask    net-bit-mask  :inline)
+   )
+  :pack-me
+  )
+
+
+(deftype net-send-message-in-params (structure)
+  ((connection-handle  pointer)
+   (transport-flags    int8)
+   (message-type       int32)
+   (dest-client        net-client-list  :inline)
+   (message-length     int32)
+   (message-data       uint32)
+   )
+  )
+
+
+(deftype net-send-message-out-params (structure)
+  ((error-code     net-error)
+   (queued-client  net-client-list  :inline)
+   )
+  )
+
+
+(deftype net-disconnect-params (structure)
+  ((connection-handle             pointer)
+   (reason                        net-disconnect-reason)
+   (pf-local-disconnect-callback  basic)
+   (p-user-data                   pointer)
+   )
+  )
+
+
+(deftype net-latency-metrics-info (structure)
+  ((latency-min  uint32)
+   (latency-max  uint32)
+   (latency-avg  uint32)
+   )
+  :pack-me
+  )
+
+
+(deftype net-latency-metrics-data-args (structure)
+  ((connection-handle     basic)
+   (target-client-index   int32)
+   (latency-metrics-info  net-latency-metrics-info  :inline)
+   (error-code            net-error)
+   (p-user-data           basic)
+   )
+  )

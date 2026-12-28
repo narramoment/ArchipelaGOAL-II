@@ -36,6 +36,7 @@ jobs:
           COMMENT_ID: ${{ github.event.comment.user.id }}
           COMMENT: ${{ github.event.comment.body }}
           PR_NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
 
@@ -70,6 +71,7 @@ jobs:
             SHA=$(gh api repos/${{ github.repository }}/pulls/$PR_NUMBER --jq '.head.sha')
             if [ "$COMMENT" = "ok to test" ] && grep -Fxq "$COMMENT_ID" ./.tmp-ci/allowlist.txt; then
               is_trusted=true
+              gh pr comment "${{ github.event.issue.number }}" --body "Offline tests running: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             fi
           fi
 
@@ -90,6 +92,15 @@ jobs:
           repository: ${{ github.repository }}
           ref: ${{ needs.validate-author.outputs.sha }}
           clean: false
+
+      - name: Cleanup Potential Outputs
+        run: |
+          rm -r ./ci-artifacts || true
+          rm -rf ./iso_data/jak1/* || true
+          rm -rf ./iso_data/jak2/* || true
+          rm -rf ./iso_data/jak3/* || true
+          rm -rf ./iso_data/jakx/* || true
+          git gc --prune=now
 
       - name: Build Binaries
         run: |
@@ -134,6 +145,16 @@ jobs:
           rm -r ./data/iso_data || true
           rm -r ./data/decompiler_out || true
 
+      # - name: Install Jak X
+      #   run: |
+      #     cd ./ci-artifacts
+      #     ./extractor ~/isos/jak3_ntsc.iso --game jakx --extract --validate --proj-path "$PWD/data"
+      #     ./extractor ~/isos/jak3_ntsc.iso --game jakx --decompile --proj-path "$PWD/data"
+      #     ./extractor ~/isos/jak3_ntsc.iso --game jakx --compile --proj-path "$PWD/data"
+      #     rm -r ./data/out || true
+      #     rm -r ./data/iso_data || true
+      #     rm -r ./data/decompiler_out || true
+
       - name: Cleanup Installation
         run: |
           rm -r ./ci-artifacts || true
@@ -158,3 +179,10 @@ jobs:
           task set-game-jak3
           task offline-tests
           rm -rf ./iso_data/jak3/*
+
+      - name: Run Offline Tests - Jak X
+        run: |
+          7z x ~/isos/jakx_ntsc.iso -o./iso_data/jakx -aos
+          task set-game-jakx
+          task offline-tests
+          rm -rf ./iso_data/jakx/*

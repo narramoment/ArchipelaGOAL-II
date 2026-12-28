@@ -728,6 +728,7 @@
           (process-spawn-function process
             (lambda :behavior process ()
               (suspend-for (seconds 1))
+              (sound-play "explosion" :pitch -1.5)
               (activate! *camera-smush-control* 3000.0 50 (the int (seconds (-> *ap-info-jak2* trap-duration))) 1.0 1.0 (-> self clock))
               (dotimes (i (* 100 (the int (-> *ap-info-jak2* trap-duration))))
                 (set! (-> *standard-dynamics* gravity x) (* 3.0 (the float (update! *camera-smush-control*))))

@@ -88,6 +88,8 @@
 
 (define-extern *ap-info-jak2* ap-info-jak2)
 
+(define-extern *ap-block-tp* int)
+
 (define-extern ap-mission-checked! (function uint uint))
 
 (define-extern ap-side-mission-checked! (function uint uint))

@@ -5,6 +5,7 @@
 (define *ap-info-jak2* (new 'static 'ap-info-jak2))
 (define-extern ap-messenger-reset! (function none))
 (define-extern *ap-reverse-controls* symbol)
+(define *ap-block-tp* 0)
 (pc-get-archipelago-struct)
 
 ;; Initialize connection status to default (0)
@@ -737,7 +738,7 @@
           (process-spawn-function process
             (lambda :behavior process ()
               (suspend-for (seconds 1))
-              (while (movie?) (suspend-for (seconds 1)))
+              (while (or (nonzero? *ap-block-tp*) (movie?)) (suspend-for (seconds 1)))
               (set! (-> *game-info* current-continue) (get-continue-by-name *game-info* "ctysluma-alley"))
               (initialize! *game-info* 'die (the-as game-save #f) "ctysluma-alley"))))
         (('emotional-damage) ;; despair trap

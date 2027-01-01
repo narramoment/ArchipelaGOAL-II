@@ -820,15 +820,22 @@
           (process-spawn-function process
             (lambda :behavior process ()
               (stack-size-set! (-> self main-thread) 512)
-              (let ((curr-eco (-> *game-info* eco-pill-dark-total)))
-                    (send-event *target* 'change-mode 'darkjak #f (darkjak-stage force-on active))
-                    (suspend-for (seconds (-> *ap-info-jak2* trap-duration)))
-                    (while (logtest? (-> *target* control current-surface flags) (surface-flag air)) ;; if jak is in the air, wait until he lands
-                      (suspend)
-                    )
-                    (send-event *target* 'change-mode 'normal)
-                    (send-event *target* 'get-pickup (pickup-type eco-pill-dark) curr-eco))))
-                )
+              (let ((had-darkjak (logtest? (-> *game-info* features) (game-feature darkjak))))
+                (logior! (-> *game-info* features) (game-feature darkjak))
+                (send-event *target* 'change-mode 'darkjak #f (darkjak-stage force-on active))
+                (let ((end-time (+ (current-time) (the int (seconds (-> *ap-info-jak2* trap-duration))))))
+                  (while (< (current-time) end-time)
+                    ;; keep the dark eco meter full so it never depletes and exits early
+                    (set! (-> *game-info* eco-pill-dark) (-> *FACT-bank* eco-pill-dark-max-default))
+                    ;; if the player exits dark jak early, force it back on
+                    (when (not (focus-test? *target* dark))
+                      (send-event *target* 'change-mode 'darkjak #f (darkjak-stage force-on active)))
+                    (suspend)))
+                (while (logtest? (-> *target* control current-surface flags) (surface-flag air))
+                  (suspend))
+                (send-event *target* 'change-mode 'normal)
+                (when (not had-darkjak)
+                  (logclear! (-> *game-info* features) (game-feature darkjak)))))))
         (('hardcore) ;; hero mode trap :D
           (process-spawn-function process
             (lambda :behavior process ()
